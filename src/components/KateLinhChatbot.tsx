@@ -291,10 +291,6 @@ export function retrieveWebsiteKnowledge(query: string): RetrievedKnowledge {
   ) {
     addLink({ label: 'Bảng Tổng hợp 8 Danh sách Nhân sự 30 Năm', sectionId: 'directory-120' });
     addLink({
-      label: 'Mở Google Sheets 8 Danh sách Trực tuyến',
-      href: 'https://docs.google.com/spreadsheets/d/1KkX9yWIAV3kcActDIkDrzIFd-uFxkXbjJn68uLZzWzQ/edit?usp=sharing',
-    });
-    addLink({
       label: 'Tải File Excel 8 Danh sách (.XLSX)',
       href: '/docs/VTF_8_Danh_Sach_30_Nam.xlsx',
     });

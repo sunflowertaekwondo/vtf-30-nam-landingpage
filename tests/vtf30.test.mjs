@@ -112,6 +112,13 @@ test('3b. Danh sách 30 năm: số lượng khớp nhau và không đưa ghi ch�
   assert.deepEqual(lot, [], 'ghi chú nội bộ lọt vào trang công khai');
 });
 
+test('3c. Trang công khai không dẫn thẳng tới Google Sheet gốc', () => {
+  for (const file of ['src/App.tsx', 'src/components/KateLinhChatbot.tsx']) {
+    const code = fs.readFileSync(path.join(rootDir, file), 'utf8');
+    assert.ok(!code.includes('docs.google.com/spreadsheets'), `${file} còn liên kết tới Google Sheet`);
+  }
+});
+
 test('4. [036/VTF Scoring Engine Gate Q1.2] Hệ A (70+20+10) & Hệ B (60+25+15) formulas compute accurately', () => {
   const computeScore = (p1, p2, p3, max1, max2, max3) => {
     const s1 = Math.min(Math.max(0, p1), max1);

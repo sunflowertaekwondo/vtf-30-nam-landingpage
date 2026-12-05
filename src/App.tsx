@@ -1261,15 +1261,6 @@ export function App() {
                 </div>
                 <div className="vtf-8lists-actions">
                   <a
-                    href="https://docs.google.com/spreadsheets/d/1KkX9yWIAV3kcActDIkDrzIFd-uFxkXbjJn68uLZzWzQ/edit?usp=sharing"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-sheet-link"
-                  >
-                    <ExternalLink size={15} />
-                    <span>Mở Google Sheets Trực Tuyến</span>
-                  </a>
-                  <a
                     href="/docs/VTF_8_Danh_Sach_30_Nam.xlsx"
                     download="VTF_8_Danh_Sach_30_Nam.xlsx"
                     className="btn-download-speech-doc"
