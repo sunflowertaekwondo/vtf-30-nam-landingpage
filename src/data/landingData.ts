@@ -122,9 +122,9 @@ export const HERO_METRICS = [
   },
   {
     value: '8 Danh Sách',
-    code: '91 HỒ SƠ TOP · 248 HLV 6–7 ĐẲNG',
+    code: '120 HỒ SƠ TOP · 248 HLV 6–7 ĐẲNG',
     label: 'Tổng Hợp Nhân Sự 30 Năm & Hall Of Fame',
-    detail: '4 DS TOP (91 người không trùng) & 4 DS Chức năng (HĐKT, Trọng tài C1-2, 6–7 Đẳng VTF, 7+ Kukkiwon)',
+    detail: '4 DS TOP (120 người không trùng) & 4 DS Chức năng (HĐKT, Trọng tài C1-2, 6–7 Đẳng VTF, 7+ Kukkiwon)',
   },
 ];
 

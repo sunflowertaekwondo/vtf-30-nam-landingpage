@@ -93,14 +93,14 @@ const MASTER_VTF_WEBSITE_SUMMARY = `
 - Hệ thống 8 Danh sách Nhân sự 30 năm VTF (Mục #directory-120, File tải: /docs/VTF_8_Danh_Sach_30_Nam.xlsx):
   + Tổng 4 Danh sách TOP không trùng (DS1–DS4): ${VTF_TOTAL_TOP4_UNIQUE} người.
   + Tổng toàn bộ 8 Danh sách (DS1–DS8): ${VTF_ALL_8_LISTS_ITEMS.length} hồ sơ.
-  + DS1: TOP 50 Cán bộ & Võ sư xây dựng phong trào (27 người).
-  + DS2: TOP 50 HLV & VĐV thành tích cao xuất sắc (28 người).
-  + DS3: TOP 30 HĐKT & Trọng tài Quốc gia đóng góp lâu năm (21 người).
-  + DS4: TOP 30 Võ sư & HLV phát triển địa phương (15 người).
-  + DS5: Thành viên Hội đồng Kỹ thuật VTF hiện nay (27 người).
-  + DS6: Trọng tài Quốc gia Cấp 1 & Cấp 2 (58 người).
-  + DS7: HLV & Võ sư đạt 6–7 Đẳng VTF toàn quốc (248 người).
-  + DS8: Đại võ sư & Võ sư đạt từ 7 Đẳng Kukkiwon trở lên (5 người).
+  + DS1: TOP 30 Cán bộ & Võ sư xây dựng phong trào (${VTF_8_LISTS_SUMMARY.find((s) => s.groupId === 'ds1_pioneers')?.count} người).
+  + DS2: TOP 30 HLV & VĐV thành tích cao xuất sắc (${VTF_8_LISTS_SUMMARY.find((s) => s.groupId === 'ds2_champions')?.count} người).
+  + DS3: TOP 30 HĐKT & Trọng tài Quốc gia đóng góp lâu năm (${VTF_8_LISTS_SUMMARY.find((s) => s.groupId === 'ds3_technical_referees')?.count} người).
+  + DS4: TOP 30 Võ sư & HLV phát triển địa phương (${VTF_8_LISTS_SUMMARY.find((s) => s.groupId === 'ds4_local_masters')?.count} người).
+  + DS5: Thành viên Hội đồng Kỹ thuật VTF hiện nay (${VTF_8_LISTS_SUMMARY.find((s) => s.groupId === 'ds5_current_hdkt')?.count} người).
+  + DS6: Trọng tài Quốc gia Cấp 1 & Cấp 2 (${VTF_8_LISTS_SUMMARY.find((s) => s.groupId === 'ds6_national_referees')?.count} người).
+  + DS7: HLV & Võ sư đạt 6–7 Đẳng VTF toàn quốc (${VTF_8_LISTS_SUMMARY.find((s) => s.groupId === 'ds7_vtf_dan_6_7')?.count} người).
+  + DS8: Đại võ sư & Võ sư đạt từ 7 Đẳng Kukkiwon trở lên (${VTF_8_LISTS_SUMMARY.find((s) => s.groupId === 'ds8_kukkiwon_dan_7_plus')?.count} người).
 - Đại lễ Gala "Đêm Ngọn Lửa Huyền Thoại" & Kỷ yếu 120 trang (Mục #gala-yearbook):
   + Thời gian Gala: 18:00 – 21:30 Thứ Bảy, ngày 19/12/2026 tại TP.HCM (NTĐ Quân khu 7 / KS Tân Sơn Nhất).
   + Kỷ yếu 120 trang (6 phần) + 50 cuốn Bản Vàng giới hạn có chữ ký Chủ tịch WT Chungwon Choue, Chủ tịch ATU Lee Kyu-seok, Chủ tịch VTF Trương Ngọc Để gây Quỹ Ngọn lửa Olympic.
@@ -224,7 +224,7 @@ export function retrieveWebsiteKnowledge(query: string): RetrievedKnowledge {
     });
   }
 
-  // 2. Search in 8 Personnel Lists (429 records)
+  // 2. Search in 8 Personnel Lists
   const matchedPersons = VTF_ALL_8_LISTS_ITEMS.filter((p) => {
     const nameNorm = normalizeVi(p.name);
     const locNorm = normalizeVi(p.locality);
@@ -252,20 +252,27 @@ export function retrieveWebsiteKnowledge(query: string): RetrievedKnowledge {
   });
 
   if (matchedPersons.length > 0) {
-    addLink({ label: 'Tra cứu 8 Danh sách Nhân sự 30 năm (429 hồ sơ)', sectionId: 'directory-120' });
+    addLink({ label: `Tra cứu 8 Danh sách Nhân sự 30 năm (${VTF_ALL_8_LISTS_ITEMS.length} hồ sơ)`, sectionId: 'directory-120' });
     addLink({
       label: 'Tải File Excel 8 Danh sách (.XLSX)',
       href: '/docs/VTF_8_Danh_Sach_30_Nam.xlsx',
     });
     matchedPersons.slice(0, 12).forEach((p) => {
       contextParts.push(
-        `[${p.groupLabel}] STT #${p.stt}: ${p.name} | Đơn vị: ${p.locality} | Chức vụ/Cấp bậc: ${p.role} (${p.danOrLevel || p.branch}) | Ghi chú/Thành tích: ${p.highlight}`
+        [
+          `[${p.groupLabel}] STT #${p.stt}: ${p.name}`,
+          p.locality && `Đơn vị: ${p.locality}`,
+          `Chức vụ/Cấp bậc: ${p.role} (${p.danOrLevel || p.branch})`,
+          p.highlight && `Thành tích/Đóng góp: ${p.highlight}`,
+        ]
+          .filter(Boolean)
+          .join(' | ')
       );
       if (p.photo) {
         addImage({
           src: p.photo,
           title: `${p.name} (${p.groupCode} #${p.stt})`,
-          caption: `${p.role} · ${p.locality}`,
+          caption: [p.role, p.locality].filter(Boolean).join(' · '),
         });
       }
     });
@@ -393,7 +400,7 @@ export function retrieveWebsiteKnowledge(query: string): RetrievedKnowledge {
   if (links.length === 0) {
     addLink({ label: 'Biên niên sử 6 Giai đoạn (1962 – 2026)', sectionId: 'timeline-30years' });
     addLink({ label: 'Đại sảnh Danh vọng (Hall of Fame 2026)', sectionId: 'hall-of-fame' });
-    addLink({ label: 'Hệ thống 8 Danh sách Nhân sự (429 hồ sơ)', sectionId: 'directory-120' });
+    addLink({ label: `Hệ thống 8 Danh sách Nhân sự (${VTF_ALL_8_LISTS_ITEMS.length} hồ sơ)`, sectionId: 'directory-120' });
     addLink({ label: 'Công cụ Chấm điểm 036/VTF', sectionId: 'cong-cu-tuong-tac' });
   }
 
@@ -466,7 +473,7 @@ export function retrieveWebsiteKnowledge(query: string): RetrievedKnowledge {
     if (contextParts.length > 0) {
       fallbackReply += contextParts.map((c) => `• ${c}`).join('\n') + '\n\n';
     } else {
-      fallbackReply += `• **Chủ tịch VTF:** Đại võ sư Trương Ngọc Để (9 Đẳng Kukkiwon).\n• **Phó Chủ tịch kiêm Tổng Thư ký VTF:** Đại võ sư Nguyễn Thanh Huy (8 Đẳng Kukkiwon).\n• **Hệ thống dữ liệu trên web:** Gồm Biên niên sử 6 giai đoạn (1962–2026), Đại sảnh Danh vọng 12 Huyền thoại, 8 Danh sách Nhân sự (91 hồ sơ TOP không trùng & 429 tổng hồ sơ), Đêm Gala 19/12/2026, Kỷ yếu 120 trang và Bộ tiêu chí chấm điểm 036/VTF.\n\n`;
+      fallbackReply += `• **Chủ tịch VTF:** Đại võ sư Trương Ngọc Để (9 Đẳng Kukkiwon).\n• **Phó Chủ tịch kiêm Tổng Thư ký VTF:** Đại võ sư Nguyễn Thanh Huy (8 Đẳng Kukkiwon).\n• **Hệ thống dữ liệu trên web:** Gồm Biên niên sử 6 giai đoạn (1962–2026), Đại sảnh Danh vọng 12 Huyền thoại, 8 Danh sách Nhân sự (${VTF_TOTAL_TOP4_UNIQUE} hồ sơ TOP không trùng & ${VTF_ALL_8_LISTS_ITEMS.length} tổng hồ sơ), Đêm Gala 19/12/2026, Kỷ yếu 120 trang và Bộ tiêu chí chấm điểm 036/VTF.\n\n`;
     }
   }
 
@@ -505,9 +512,9 @@ export const KateLinhChatbot: React.FC<KateLinhChatbotProps> = ({ onNavigateSect
     {
       id: 'welcome-katelinh',
       role: 'assistant',
-      text: 'Dạ, **em là KateLinh, là thư ký VTF** (Liên đoàn Taekwondo Việt Nam). Em đã kết nối trực tiếp với hệ thống AI KiraAI và nắm trọn vẹn toàn bộ dữ liệu trên website Kỷ niệm 30 năm VTF (22/12/1996 – 22/12/2026):\n• Biên niên sử 6 giai đoạn (1962 – 2026)\n• Đại sảnh Danh vọng (12 Huyền thoại Class of 2026)\n• Đầy đủ **8 Danh sách Nhân sự (91 TOP & 429 hồ sơ)**\n• Thư chúc mừng Cục TDTT, Diễn văn Chủ tịch VTF, Đêm Gala 19/12/2026 & Tiêu chí 036/VTF.\n\nAnh/chị cần tra cứu thông tin, đường link hay hình ảnh nào trên website cứ hỏi em nhé ạ!',
+      text: `Dạ, **em là KateLinh, là thư ký VTF** (Liên đoàn Taekwondo Việt Nam). Em đã kết nối trực tiếp với hệ thống AI KiraAI và nắm trọn vẹn toàn bộ dữ liệu trên website Kỷ niệm 30 năm VTF (22/12/1996 – 22/12/2026):\n• Biên niên sử 6 giai đoạn (1962 – 2026)\n• Đại sảnh Danh vọng (12 Huyền thoại Class of 2026)\n• Đầy đủ **8 Danh sách Nhân sự (${VTF_TOTAL_TOP4_UNIQUE} TOP & ${VTF_ALL_8_LISTS_ITEMS.length} hồ sơ)**\n• Thư chúc mừng Cục TDTT, Diễn văn Chủ tịch VTF, Đêm Gala 19/12/2026 & Tiêu chí 036/VTF.\n\nAnh/chị cần tra cứu thông tin, đường link hay hình ảnh nào trên website cứ hỏi em nhé ạ!`,
       links: [
-        { label: 'Xem 8 Danh sách Nhân sự (429 hồ sơ)', sectionId: 'directory-120' },
+        { label: `Xem 8 Danh sách Nhân sự (${VTF_ALL_8_LISTS_ITEMS.length} hồ sơ)`, sectionId: 'directory-120' },
         { label: 'Đại sảnh Danh vọng (Hall of Fame)', sectionId: 'hall-of-fame' },
         { label: 'Công cụ Chấm điểm 036/VTF', sectionId: 'cong-cu-tuong-tac' },
       ],
@@ -699,7 +706,7 @@ ${retrieved.contextText || 'Sử dụng thông tin Tổng quan Website ở trên
 
   const quickPrompts = [
     'Đại võ sư Trương Ngọc Để & Đại võ sư Nguyễn Thanh Huy',
-    'Tra cứu 8 Danh sách Nhân sự 30 năm (429 hồ sơ)',
+    `Tra cứu 8 Danh sách Nhân sự 30 năm (${VTF_ALL_8_LISTS_ITEMS.length} hồ sơ)`,
     'Khoảnh khắc HCB Olympic Sydney 2000 Trần Hiếu Ngân',
     'Cách chấm điểm 036/VTF & Hạn nộp hồ sơ 30 năm',
   ];

@@ -50,6 +50,9 @@ import {
   VTF_TOTAL_TOP4_UNIQUE,
   VtfListGroupId,
 } from './data/vtf8ListsData';
+
+// Số người của từng danh sách lấy thẳng từ dữ liệu, không gõ tay.
+const dsCount = (id: VtfListGroupId): number => VTF_8_LISTS_SUMMARY.find((r) => r.groupId === id)?.count ?? 0;
 import { InteractiveBoosters, CalculatorTransferPayload } from './components/InteractiveBoosters';
 import type { DauVao } from './lib/diem036.js';
 import { LeadAdminDrawer } from './components/LeadAdminDrawer';
@@ -533,7 +536,7 @@ export function App() {
               Hall of Fame
             </button>
             <button type="button" className="nav-item" onClick={() => scrollToSection('directory-120')}>
-              8 Danh sách (91+)
+              8 Danh sách ({VTF_TOTAL_TOP4_UNIQUE}+)
             </button>
             <button type="button" className="nav-item" onClick={() => scrollToSection('gala-yearbook')}>
               Gala & Kỷ yếu
@@ -597,7 +600,7 @@ export function App() {
               Đại sảnh Danh vọng (Hall of Fame – Class of 2026)
             </button>
             <button type="button" onClick={() => scrollToSection('directory-120')}>
-              8 Danh Sách Nhân Sự 30 Năm (91 TOP + 429 Hồ sơ)
+              8 Danh Sách Nhân Sự 30 Năm ({VTF_TOTAL_TOP4_UNIQUE} TOP + {VTF_ALL_8_LISTS_ITEMS.length} Hồ sơ)
             </button>
             <button type="button" onClick={() => scrollToSection('gala-yearbook')}>
               Đêm Gala 19/12/2026 & Kỷ yếu 120 Trang
@@ -668,7 +671,7 @@ export function App() {
                     onClick={() => scrollToSection('timeline-30years')}
                   >
                     <BookOpen size={18} />
-                    <span>Khám Phá Biên Niên Sử & 8 Danh Sách (91+)</span>
+                    <span>Khám Phá Biên Niên Sử & 8 Danh Sách ({VTF_TOTAL_TOP4_UNIQUE}+)</span>
                   </button>
                 </div>
 
@@ -1242,9 +1245,10 @@ export function App() {
               </h2>
               <p className="section-subtitle">
                 Nguyên tắc tổng hợp: Mỗi cá nhân chỉ xuất hiện ở danh sách ưu tiên cao nhất trong{' '}
-                <strong>4 Danh sách TOP (DS1 – DS4: 91 người không trùng)</strong>, đồng thời công bố đầy đủ{' '}
-                <strong>4 Danh sách Chức năng & Đẳng cấp toàn quốc (DS5 – DS8)</strong>: Thành viên HĐKT hiện nay (27),
-                Trọng tài QG Cấp 1–2 (58), HLV đạt 6–7 Đẳng VTF (248) và HLV đạt từ 7 Đẳng Kukkiwon (5).
+                <strong>4 Danh sách TOP (DS1 – DS4: {VTF_TOTAL_TOP4_UNIQUE} người không trùng)</strong>, đồng thời công bố đầy đủ{' '}
+                <strong>4 Danh sách Chức năng & Đẳng cấp toàn quốc (DS5 – DS8)</strong>: Thành viên HĐKT hiện nay ({dsCount('ds5_current_hdkt')}),
+                Trọng tài QG Cấp 1–2 ({dsCount('ds6_national_referees')}), HLV đạt 6–7 Đẳng VTF ({dsCount('ds7_vtf_dan_6_7')}) và HLV
+                đạt từ 7 Đẳng Kukkiwon ({dsCount('ds8_kukkiwon_dan_7_plus')}).
               </p>
             </div>
 
@@ -1321,7 +1325,7 @@ export function App() {
                       setShowAllDirectory(true);
                     }}
                   >
-                    Xem 4 DS TOP (91 người)
+                    Xem 4 DS TOP ({VTF_TOTAL_TOP4_UNIQUE} người)
                   </button>
                   <button
                     type="button"
@@ -1331,7 +1335,7 @@ export function App() {
                       setShowAllDirectory(false);
                     }}
                   >
-                    Xem Tất Cả 8 Danh Sách (429)
+                    Xem Tất Cả 8 Danh Sách ({VTF_ALL_8_LISTS_ITEMS.length})
                   </button>
                 </div>
               </div>
@@ -1363,16 +1367,16 @@ export function App() {
               <div className="dir-filter-row">
                 <div className="dir-group-tabs">
                   {[
-                    { id: 'top4', label: '4 DS TOP (91 Không trùng)' },
-                    { id: 'all8', label: 'Tất cả 8 DS (429)' },
-                    { id: 'ds1_pioneers', label: 'DS1 · CB & Võ sư Cống hiến (27)' },
-                    { id: 'ds2_champions', label: 'DS2 · HLV & VĐV Xuất sắc (28)' },
-                    { id: 'ds3_technical_referees', label: 'DS3 · HĐKT & Trọng tài (21)' },
-                    { id: 'ds4_local_masters', label: 'DS4 · HLV Địa phương (15)' },
-                    { id: 'ds5_current_hdkt', label: 'DS5 · HĐKT Hiện nay (27)' },
-                    { id: 'ds6_national_referees', label: 'DS6 · Trọng tài C1-C2 (58)' },
-                    { id: 'ds7_vtf_dan_6_7', label: 'DS7 · Đẳng 6-7 VTF (248)' },
-                    { id: 'ds8_kukkiwon_dan_7_plus', label: 'DS8 · Đẳng 7+ Kukkiwon (5)' },
+                    { id: 'top4', label: `4 DS TOP (${VTF_TOTAL_TOP4_UNIQUE} Không trùng)` },
+                    { id: 'all8', label: `Tất cả 8 DS (${VTF_ALL_8_LISTS_ITEMS.length})` },
+                    { id: 'ds1_pioneers', label: `DS1 · CB & Võ sư Cống hiến (${dsCount('ds1_pioneers')})` },
+                    { id: 'ds2_champions', label: `DS2 · HLV & VĐV Xuất sắc (${dsCount('ds2_champions')})` },
+                    { id: 'ds3_technical_referees', label: `DS3 · HĐKT & Trọng tài (${dsCount('ds3_technical_referees')})` },
+                    { id: 'ds4_local_masters', label: `DS4 · HLV Địa phương (${dsCount('ds4_local_masters')})` },
+                    { id: 'ds5_current_hdkt', label: `DS5 · HĐKT Hiện nay (${dsCount('ds5_current_hdkt')})` },
+                    { id: 'ds6_national_referees', label: `DS6 · Trọng tài C1-C2 (${dsCount('ds6_national_referees')})` },
+                    { id: 'ds7_vtf_dan_6_7', label: `DS7 · Đẳng 6-7 VTF (${dsCount('ds7_vtf_dan_6_7')})` },
+                    { id: 'ds8_kukkiwon_dan_7_plus', label: `DS8 · Đẳng 7+ Kukkiwon (${dsCount('ds8_kukkiwon_dan_7_plus')})` },
                   ].map((g) => (
                     <button
                       key={g.id}
@@ -1462,9 +1466,11 @@ export function App() {
                       >
                         {person.branch}
                       </span>
-                      <span className="dir-locality-tag">
-                        <MapPin size={12} /> {person.locality}
-                      </span>
+                      {person.locality && (
+                        <span className="dir-locality-tag">
+                          <MapPin size={12} /> {person.locality}
+                        </span>
+                      )}
                     </div>
 
                     <div className="dir-person-main">
@@ -1498,7 +1504,7 @@ export function App() {
                       </div>
                     </div>
 
-                    <p className="dir-person-highlight">{person.highlight}</p>
+                    {person.highlight && <p className="dir-person-highlight">{person.highlight}</p>}
                     <div className="dir-person-footer">
                       <span className="dir-group-label">{person.groupLabel}</span>
                       {person.inHigherList && (
@@ -2288,7 +2294,7 @@ export function App() {
               </li>
               <li>
                 <button type="button" onClick={() => scrollToSection('directory-120')}>
-                  8 Danh Sách Nhân Sự 30 Năm (91 TOP + 429 Hồ sơ)
+                  8 Danh Sách Nhân Sự 30 Năm ({VTF_TOTAL_TOP4_UNIQUE} TOP + {VTF_ALL_8_LISTS_ITEMS.length} Hồ sơ)
                 </button>
               </li>
               <li>

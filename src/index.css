@@ -4400,14 +4400,15 @@ a.hof-profile-btn:focus-visible {
   .total-bar-right {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 6px;
   }
   .mini-filter-pill {
     text-align: center;
     padding: 7px 6px;
     font-size: 0.72rem;
-    white-space: nowrap;
+    white-space: normal;
+    line-height: 1.3;
   }
   .dir-search-box input {
     font-size: 0.85rem;

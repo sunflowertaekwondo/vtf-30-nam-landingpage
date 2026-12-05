@@ -60,7 +60,7 @@ test('2. [Architecture Gate G1.04 & CV 128/VTF-VP] Serverless APIs & Nomination 
   );
 });
 
-test('3. [Data Integrity Gate Q5] 429 Personnel Records & Grandmaster Titles are clean and standardized', () => {
+test('3. [Data Integrity Gate Q5] Personnel Records & Grandmaster Titles are clean and standardized', () => {
   const listsSrc = fs.readFileSync(
     path.join(rootDir, 'src', 'data', 'vtf8ListsData.ts'),
     'utf8'
@@ -88,6 +88,28 @@ test('3. [Data Integrity Gate Q5] 429 Personnel Records & Grandmaster Titles are
     null,
     'vtf8ListsData.ts must have 0 occurrences of double closing parenthesis bug'
   );
+});
+
+test('3b. Danh sách 30 năm: số lượng khớp nhau và không đưa ghi chú nội bộ của Sheet lên trang', () => {
+  const src = fs.readFileSync(path.join(rootDir, 'src', 'data', 'vtf8ListsData.ts'), 'utf8').replace(/\r\n/g, '\n');
+  const read = (name) => {
+    const eq = src.indexOf('= [', src.indexOf(`export const ${name}`)) + 2;
+    return JSON.parse(src.slice(eq, src.indexOf('\n];', eq) + 2));
+  };
+  const summary = read('VTF_8_LISTS_SUMMARY');
+  const items = read('VTF_ALL_8_LISTS_ITEMS');
+
+  assert.equal(summary.length, 8);
+  for (const row of summary) {
+    assert.equal(items.filter((p) => p.group === row.groupId).length, row.count, `${row.code} sai số người`);
+  }
+  const top4 = Number(src.match(/VTF_TOTAL_TOP4_UNIQUE = (\d+)/)[1]);
+  assert.equal(top4, summary.filter((r) => r.isTop4).reduce((n, r) => n + r.count, 0));
+  assert.equal(new Set(items.map((p) => p.id)).size, items.length, 'mã hồ sơ bị trùng');
+
+  const ghiChuNoiBo = /Không nộp ảnh|Không dự|Đã mất|(?<![\p{L}])MẤT(?![\p{L}])|ll được|LL được|Ở Mỹ|Ở NN|không TD|Không còn tham gia Taekwondo/u;
+  const lot = items.filter((p) => ghiChuNoiBo.test(JSON.stringify(p))).map((p) => p.id);
+  assert.deepEqual(lot, [], 'ghi chú nội bộ lọt vào trang công khai');
 });
 
 test('4. [036/VTF Scoring Engine Gate Q1.2] Hệ A (70+20+10) & Hệ B (60+25+15) formulas compute accurately', () => {
