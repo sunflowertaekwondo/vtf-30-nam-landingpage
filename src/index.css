@@ -3836,6 +3836,41 @@ a.hof-profile-btn:focus-visible {
   }
 }
 
+/* Thanh menu máy tính: logo + nút ở hàng trên, mục menu ở hàng dưới.
+   Xếp một hàng không đủ chỗ trong khung 1280px nên các nút bị đẩy ra ngoài màn hình. */
+@media (min-width: 1101px) {
+  .header-inner {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding-top: 8px;
+  }
+  .desktop-nav {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: center;
+    padding: 3px 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+  /* Bù phần thanh menu cao thêm khi bấm mục menu để nhảy tới một phần. */
+  html {
+    scroll-padding-top: 36px;
+  }
+}
+
+/* Máy tính bảng: nút giao diện chỉ còn biểu tượng, "Hồ sơ" nằm trong menu ba gạch. */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .theme-switch-btn span,
+  .admin-drawer-trigger {
+    display: none;
+  }
+  .theme-switch-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 768px) {
   .container {
     padding: 0 14px;
