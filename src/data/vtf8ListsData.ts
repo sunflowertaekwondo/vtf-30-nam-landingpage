@@ -79,7 +79,7 @@ export const VTF_8_LISTS_SUMMARY: VtfListSummaryRow[] = [
     "groupId": "ds5_current_hdkt",
     "code": "DS5",
     "title": "Thành viên HĐKT hiện nay",
-    "count": 27,
+    "count": 30,
     "note": "Danh sách chức năng, có trùng",
     "isTop4": false
   },
@@ -1648,8 +1648,8 @@ export const VTF_ALL_8_LISTS_ITEMS: VtfDirectoryPerson[] = [
   {
     "id": "ds4-13",
     "stt": 13,
-    "name": "Đỗ Thị Bích Hạnh",
-    "locality": "Hà Nội",
+    "name": "Đoàn Văn Trọng",
+    "locality": "Tây Ninh",
     "role": "HLV; Cán bộ phụ trách TKD - đóng góp thành tích cho địa phương và Taekwondo VN",
     "highlight": "",
     "group": "ds4_local_masters",
@@ -2233,6 +2233,21 @@ export const VTF_ALL_8_LISTS_ITEMS: VtfDirectoryPerson[] = [
   {
     "id": "ds5-22",
     "stt": 22,
+    "name": "Đỗ Thị Bích Hạnh",
+    "locality": "Hà Nội",
+    "role": "Thành viên Hội đồng Kỹ thuật VTF",
+    "highlight": "Trạng thái: Đang hoạt động · Đẳng cấp: 5 Đẳng VTF",
+    "group": "ds5_current_hdkt",
+    "groupCode": "DS5",
+    "groupLabel": "DS5 · Thành viên HĐKT Hiện nay",
+    "branch": "Hệ B - Di sản",
+    "danOrLevel": "5 Đẳng VTF",
+    "inHigherList": false,
+    "photo": ""
+  },
+  {
+    "id": "ds5-23",
+    "stt": 23,
     "name": "Nguyễn Đăng Dũng",
     "locality": "Lâm Đồng",
     "role": "Thành viên Hội đồng Kỹ thuật VTF",
@@ -2246,8 +2261,8 @@ export const VTF_ALL_8_LISTS_ITEMS: VtfDirectoryPerson[] = [
     "photo": ""
   },
   {
-    "id": "ds5-23",
-    "stt": 23,
+    "id": "ds5-24",
+    "stt": 24,
     "name": "Trương Sĩ Thống",
     "locality": "Đắk Lắk",
     "role": "Thành viên Hội đồng Kỹ thuật VTF",
@@ -2261,8 +2276,8 @@ export const VTF_ALL_8_LISTS_ITEMS: VtfDirectoryPerson[] = [
     "photo": ""
   },
   {
-    "id": "ds5-24",
-    "stt": 24,
+    "id": "ds5-25",
+    "stt": 25,
     "name": "Dương Hoàng Tuấn",
     "locality": "Đồng Tháp",
     "role": "Thành viên Hội đồng Kỹ thuật VTF",
@@ -2276,8 +2291,8 @@ export const VTF_ALL_8_LISTS_ITEMS: VtfDirectoryPerson[] = [
     "photo": ""
   },
   {
-    "id": "ds5-25",
-    "stt": 25,
+    "id": "ds5-26",
+    "stt": 26,
     "name": "Vũ Thái Hùng",
     "locality": "Thái Nguyên",
     "role": "Thành viên Hội đồng Kỹ thuật VTF",
@@ -2291,8 +2306,8 @@ export const VTF_ALL_8_LISTS_ITEMS: VtfDirectoryPerson[] = [
     "photo": ""
   },
   {
-    "id": "ds5-26",
-    "stt": 26,
+    "id": "ds5-27",
+    "stt": 27,
     "name": "Mùi Anh Tuất",
     "locality": "Sơn La",
     "role": "Thành viên Hội đồng Kỹ thuật VTF",
@@ -2306,8 +2321,8 @@ export const VTF_ALL_8_LISTS_ITEMS: VtfDirectoryPerson[] = [
     "photo": ""
   },
   {
-    "id": "ds5-27",
-    "stt": 27,
+    "id": "ds5-28",
+    "stt": 28,
     "name": "Nguyễn Thị Ngọc Ngân",
     "locality": "Đồng Nai",
     "role": "Thành viên Hội đồng Kỹ thuật VTF",
@@ -2318,6 +2333,36 @@ export const VTF_ALL_8_LISTS_ITEMS: VtfDirectoryPerson[] = [
     "branch": "Hệ B - Di sản",
     "danOrLevel": "Đã nghỉ",
     "inHigherList": false,
+    "photo": ""
+  },
+  {
+    "id": "ds5-29",
+    "stt": 29,
+    "name": "Nguyễn Ngọc Hùng",
+    "locality": "Phú Yên",
+    "role": "Thành viên Hội đồng Kỹ thuật VTF",
+    "highlight": "Trạng thái: Đã nghỉ",
+    "group": "ds5_current_hdkt",
+    "groupCode": "DS5",
+    "groupLabel": "DS5 · Thành viên HĐKT Hiện nay",
+    "branch": "Hệ B - Di sản",
+    "danOrLevel": "Đã nghỉ",
+    "inHigherList": false,
+    "photo": ""
+  },
+  {
+    "id": "ds5-30",
+    "stt": 30,
+    "name": "Đinh Văn Dũng",
+    "locality": "Hải Phòng",
+    "role": "Thành viên Hội đồng Kỹ thuật VTF",
+    "highlight": "Trạng thái: Đã nghỉ",
+    "group": "ds5_current_hdkt",
+    "groupCode": "DS5",
+    "groupLabel": "DS5 · Thành viên HĐKT Hiện nay",
+    "branch": "Hệ B - Di sản",
+    "danOrLevel": "Đã nghỉ",
+    "inHigherList": true,
     "photo": ""
   },
   {
