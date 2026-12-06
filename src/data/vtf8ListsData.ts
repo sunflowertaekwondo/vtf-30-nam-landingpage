@@ -961,7 +961,7 @@ export const VTF_ALL_8_LISTS_ITEMS: VtfDirectoryPerson[] = [
     "name": "Nguyễn Thùy Xuân Linh",
     "locality": "",
     "role": "VĐV Quyền",
-    "highlight": "HCV SEA Games 2015; HCV TG 2013",
+    "highlight": "Có nhiều VĐV đạt thành tích cao",
     "group": "ds2_champions",
     "groupCode": "DS2",
     "groupLabel": "DS2 · TOP 30 HLV & VĐV Xuất sắc",
