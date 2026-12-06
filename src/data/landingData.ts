@@ -213,7 +213,7 @@ export const TIMELINE_MILESTONES: MilestoneItem[] = [
     title: 'Thống Trị Quyền Thế Giới & Cú Bắt Tay Chiến Lược Kukkiwon – CJ',
     subtitle: 'Châu Tuyết Vân cùng đồng đội chinh phục đỉnh cao Poomsae toàn cầu',
     description:
-      'Trước sự thay đổi của luật giáp điện tử đối kháng, VTF dưới sự dẫn dắt của Chủ tịch Trương Ngọc Để (9 Đẳng Kukkiwon) và Đại võ sư Nguyễn Thanh Huy (8 Đẳng Kukkiwon) đã mở mũi nhọn đột phá sang nội dung Quyền (Poomsae) và Võ nhạc. Ngày 20/03/2016, VTF ký MOU lịch sử với Viện Hàn lâm Kukkiwon; đồng thời hợp tác chiến lược hơn 1 thập kỷ với Tập đoàn CJ (Hàn Quốc). Thế hệ Châu Tuyết Vân (10 HCV Thế giới, 6 HCV SEA Games), Nguyễn Thị Lệ Kim, Nguyễn Thiên Phụng, Nguyễn Đình Toàn, Lê Thanh Trung, Trần Tiến Khoa, Hứa Văn Huy đã đưa Việt Nam cán đích Hạng 4 toàn đoàn tại Giải VĐ Quyền Thế giới 2024.',
+      'Trước sự thay đổi của luật giáp điện tử đối kháng, VTF dưới sự dẫn dắt của Chủ tịch Trương Ngọc Để (9 Đẳng Kukkiwon) và Đại võ sư Nguyễn Thanh Huy (8 Đẳng Kukkiwon) đã mở mũi nhọn đột phá sang nội dung Quyền (Poomsae) và Võ nhạc. Ngày 20/03/2016, VTF ký MOU lịch sử với Viện Hàn lâm Kukkiwon; đồng thời hợp tác chiến lược hơn 1 thập kỷ với Tập đoàn CJ (Hàn Quốc). Thế hệ Châu Tuyết Vân (12 HCV Thế giới, 6 HCV SEA Games), Nguyễn Thị Lệ Kim, Nguyễn Thiên Phụng, Nguyễn Đình Toàn, Lê Thanh Trung, Trần Tiến Khoa, Hứa Văn Huy đã đưa Việt Nam cán đích Hạng 4 toàn đoàn tại Giải VĐ Quyền Thế giới 2024.',
     highlights: [
       'Ký kết MOU toàn diện với Kukkiwon (20/03/2016) & Tập đoàn CJ (từ 2012)',
       'Đội tuyển Quyền giành hàng chục HCV Thế giới, Châu Á và Nhất toàn đoàn SEA Games 31 (9 HCV)',
@@ -366,14 +366,14 @@ export const HALL_OF_FAME_2026: HallOfFameMember[] = [
   {
     id: 'hof-chau-tuyet-van',
     name: 'Châu Tuyết Vân',
-    title: 'Biểu Tượng Vàng Poomsae – 10 HCV Thế Giới & 6 HCV SEA Games Liên Tiếp',
+    title: 'Biểu Tượng Vàng Poomsae – 12 HCV Thế Giới & 6 HCV SEA Games Liên Tiếp',
     category: 'athlete',
     categoryLabel: 'Vận Động Viên Huyền Thoại',
     era: '2009 – 2026',
     region: 'TP. Hồ Chí Minh',
     danRank: 'Hội đồng Kỹ thuật VTF · Kiện tướng Quốc tế',
     achievements: [
-      'Giành 10 Huy chương Vàng Giải Vô địch Quyền Thế giới (từ 2013 đến 2024, 2026)',
+      'Giành 12 Huy chương Vàng Giải Vô địch Quyền Thế giới',
       '6 lần liên tiếp giành Huy chương Vàng SEA Games (2013, 2015, 2017, 2019, 2022, 2023)',
       'Đại sứ truyền cảm hứng đưa Taekwondo và Võ nhạc đến gần hơn với hàng triệu bạn trẻ Gen Z',
     ],
@@ -654,11 +654,11 @@ export const DIRECTORY_120_REPRESENTATIVES: DirectoryPerson[] = [
     name: 'Châu Tuyết Vân',
     locality: 'TP. Hồ Chí Minh',
     role: 'VĐV Quyền (Poomsae) · Ủy viên HĐKT VTF',
-    highlight: '10 HCV Thế giới (2013–2026); 6 HCV SEA Games liên tiếp; Huân chương Lao động hạng Nhất',
+    highlight: '12 HCV Thế giới; 6 HCV SEA Games liên tiếp; Huân chương Lao động hạng Nhất',
     group: 'ds2_champions',
     groupLabel: 'DS2 · HLV & VĐV Xuất sắc',
     branch: 'Hệ A - Đỉnh cao',
-    danOrLevel: '10 HCV Thế giới',
+    danOrLevel: '12 HCV Thế giới',
     photo: '/images/chau-tuyet-van-portrait.jpg',
   },
   {
@@ -1127,7 +1127,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     id: 'gal-3',
     src: '/images/chau-tuyet-van-portrait.jpg',
     title: 'Châu Tuyết Vân Bên Huân Chương Lao Động & Bộ Sưu Tập HCV Thế Giới',
-    caption: '"Cô gái vàng" của Poomsae Việt Nam với 10 HCV Thế giới và 6 HCV SEA Games liên tiếp – nguồn cảm hứng lớn cho thế hệ trẻ.',
+    caption: '"Cô gái vàng" của Poomsae Việt Nam với 12 HCV Thế giới và 6 HCV SEA Games liên tiếp – nguồn cảm hứng lớn cho thế hệ trẻ.',
     category: 'poomsae',
     year: '2024',
   },

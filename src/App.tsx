@@ -1123,7 +1123,7 @@ export function App() {
                   Tại hàng ghế đầu của Đêm Gala 19/12/2026, một chiếc ghế phủ võ phục trắng (Dobok) và đai đen thêu tên
                   vàng được đặt trang trọng kèm bó hoa trắng để tưởng niệm các bậc khai sơn phá thạch đã đi xa:{' '}
                   <strong>Cố Võ sư Khúc Văn Bón</strong> (người mở đường phong trào phía Bắc),{' '}
-                  <strong>Cố Võ sư Trần Đình Cải</strong> (người đặt nền móng tại Đà Nẵng – miền Trung),{' '}
+                  <strong>Cố Võ sư Trần Đình Cải</strong> (người đặt nền móng tại Khánh Hòa – miền Trung),{' '}
                   <strong>Cố Võ sư Nguyễn Công Vinh</strong> (Bình Thuận) cùng các bậc tiền bối qua các thời kỳ.
                 </p>
               </div>

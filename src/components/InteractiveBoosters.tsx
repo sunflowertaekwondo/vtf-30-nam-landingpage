@@ -49,7 +49,7 @@ const INITIAL_KICK_POLL: KickCandidate[] = [
     athlete: 'Châu Tuyết Vân & ĐT Quyền QG',
     event: 'Giải Vô địch Quyền Thế giới (2013 – 2024)',
     kickName: 'Tổ hợp đá bay cao trên không trung (Acrobatic Freestyle Kick) đạt điểm tuyệt đối',
-    description: 'Đòn kỹ thuật biểu diễn thương hiệu đưa Poomsae Việt Nam 10 lần bước lên ngôi vô địch Thế giới.',
+    description: 'Đòn kỹ thuật biểu diễn thương hiệu đưa Poomsae Việt Nam nhiều lần bước lên ngôi vô địch Thế giới.',
     votes: 3945,
   },
   {
