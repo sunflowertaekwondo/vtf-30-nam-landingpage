@@ -121,10 +121,10 @@ export const HERO_METRICS = [
     detail: 'Quản trị trên hệ sinh thái Liên đoàn điện tử VTF Digital ID & GMS (>400.000 hồ sơ)',
   },
   {
-    value: '8 Danh Sách',
-    code: '120 HỒ SƠ TOP · 248 HLV 6–7 ĐẲNG',
+    value: '7 Danh Sách',
+    code: '120 HỒ SƠ TOP · 246 HLV 6–7 ĐẲNG',
     label: 'Tổng Hợp Nhân Sự 30 Năm & Hall Of Fame',
-    detail: '4 DS TOP (120 người không trùng) & 4 DS Chức năng (HĐKT, Trọng tài C1-2, 6–7 Đẳng VTF, 7+ Kukkiwon)',
+    detail: '4 DS TOP (120 người không trùng) & 3 DS Chức năng (HĐKT, Trọng tài C1-2, 6–7 Đẳng VTF)',
   },
 ];
 

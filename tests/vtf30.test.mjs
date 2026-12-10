@@ -99,7 +99,8 @@ test('3b. Danh sách 30 năm: số lượng khớp nhau và không đưa ghi ch�
   const summary = read('VTF_8_LISTS_SUMMARY');
   const items = read('VTF_ALL_8_LISTS_ITEMS');
 
-  assert.equal(summary.length, 8);
+  assert.equal(summary.length, 7);
+  assert.ok(!items.some((p) => p.groupCode === 'DS8'), 'DS8 đã bỏ khỏi trang theo yêu cầu, không được đưa lại');
   for (const row of summary) {
     assert.equal(items.filter((p) => p.group === row.groupId).length, row.count, `${row.code} sai số người`);
   }

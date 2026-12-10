@@ -536,7 +536,7 @@ export function App() {
               Hall of Fame
             </button>
             <button type="button" className="nav-item" onClick={() => scrollToSection('directory-120')}>
-              8 Danh sách ({VTF_TOTAL_TOP4_UNIQUE}+)
+              7 Danh sách ({VTF_TOTAL_TOP4_UNIQUE}+)
             </button>
             <button type="button" className="nav-item" onClick={() => scrollToSection('gala-yearbook')}>
               Gala & Kỷ yếu
@@ -600,7 +600,7 @@ export function App() {
               Đại sảnh Danh vọng (Hall of Fame – Class of 2026)
             </button>
             <button type="button" onClick={() => scrollToSection('directory-120')}>
-              8 Danh Sách Nhân Sự 30 Năm ({VTF_TOTAL_TOP4_UNIQUE} TOP + {VTF_ALL_8_LISTS_ITEMS.length} Hồ sơ)
+              7 Danh Sách Nhân Sự 30 Năm ({VTF_TOTAL_TOP4_UNIQUE} TOP + {VTF_ALL_8_LISTS_ITEMS.length} Hồ sơ)
             </button>
             <button type="button" onClick={() => scrollToSection('gala-yearbook')}>
               Đêm Gala 19/12/2026 & Kỷ yếu 120 Trang
@@ -671,7 +671,7 @@ export function App() {
                     onClick={() => scrollToSection('timeline-30years')}
                   >
                     <BookOpen size={18} />
-                    <span>Khám Phá Biên Niên Sử & 8 Danh Sách ({VTF_TOTAL_TOP4_UNIQUE}+)</span>
+                    <span>Khám Phá Biên Niên Sử & 7 Danh Sách ({VTF_TOTAL_TOP4_UNIQUE}+)</span>
                   </button>
                 </div>
 
@@ -1231,24 +1231,23 @@ export function App() {
         </section>
 
         {/* =========================================================
-            SECTION 5: HỆ THỐNG 8 DANH SÁCH NHÂN SỰ KỶ NIỆM 30 NĂM VTF (1996 – 2026)
+            SECTION 5: HỆ THỐNG 7 DANH SÁCH NHÂN SỰ KỶ NIỆM 30 NĂM VTF (1996 – 2026)
         ========================================================= */}
         <section id="directory-120" className="section-block section-alt">
           <div className="container">
             <div className="section-header-center">
               <span className="section-eyebrow">
-                TỔNG HỢP NHÂN SỰ KỶ NIỆM 30 NĂM VTF (1996 – 2026) · 8 DANH SÁCH CHÍNH THỨC
+                TỔNG HỢP NHÂN SỰ KỶ NIỆM 30 NĂM VTF (1996 – 2026) · 7 DANH SÁCH CHÍNH THỨC
               </span>
               <h2 className="section-h2">
-                Hệ Thống 8 Danh Sách Nhân Sự 30 Năm VTF ({VTF_TOTAL_TOP4_UNIQUE} Hồ Sơ TOP Không Trùng &{' '}
+                Hệ Thống 7 Danh Sách Nhân Sự 30 Năm VTF ({VTF_TOTAL_TOP4_UNIQUE} Hồ Sơ TOP Không Trùng &{' '}
                 {VTF_ALL_8_LISTS_ITEMS.length} Lượt Danh Bạ)
               </h2>
               <p className="section-subtitle">
                 Nguyên tắc tổng hợp: Mỗi cá nhân chỉ xuất hiện ở danh sách ưu tiên cao nhất trong{' '}
                 <strong>4 Danh sách TOP (DS1 – DS4: {VTF_TOTAL_TOP4_UNIQUE} người không trùng)</strong>, đồng thời công bố đầy đủ{' '}
-                <strong>4 Danh sách Chức năng & Đẳng cấp toàn quốc (DS5 – DS8)</strong>: Thành viên HĐKT hiện nay ({dsCount('ds5_current_hdkt')}),
-                Trọng tài QG Cấp 1–2 ({dsCount('ds6_national_referees')}), HLV đạt 6–7 Đẳng VTF ({dsCount('ds7_vtf_dan_6_7')}) và HLV
-                đạt từ 7 Đẳng Kukkiwon ({dsCount('ds8_kukkiwon_dan_7_plus')}).
+                <strong>3 Danh sách Chức năng & Đẳng cấp toàn quốc (DS5 – DS7)</strong>: Thành viên HĐKT hiện nay ({dsCount('ds5_current_hdkt')}),
+                Trọng tài QG Cấp 1–2 ({dsCount('ds6_national_referees')}) và HLV đạt 6–7 Đẳng VTF ({dsCount('ds7_vtf_dan_6_7')}).
               </p>
             </div>
 
@@ -1256,13 +1255,13 @@ export function App() {
             <div className="vtf-8lists-summary-card">
               <div className="vtf-8lists-summary-head">
                 <div>
-                  <span className="summary-kicker">BẢNG TỔNG HỢP 8 DANH SÁCH NHÂN SỰ KỶ NIỆM 30 NĂM VTF</span>
+                  <span className="summary-kicker">BẢNG TỔNG HỢP 7 DANH SÁCH NHÂN SỰ KỶ NIỆM 30 NĂM VTF</span>
                   <h3>Bấm chọn bất kỳ danh sách nào dưới đây để tra cứu chi tiết từng cá nhân</h3>
                 </div>
                 <div className="vtf-8lists-actions">
                   <a
                     href="/docs/VTF_8_Danh_Sach_30_Nam.xlsx"
-                    download="VTF_8_Danh_Sach_30_Nam.xlsx"
+                    download="VTF_7_Danh_Sach_30_Nam.xlsx"
                     className="btn-download-speech-doc"
                   >
                     <Download size={15} />
@@ -1304,7 +1303,7 @@ export function App() {
                   <CheckCircle2 size={16} />
                   <span>
                     <strong>TỔNG (không trùng trong 4 DS TOP 1–4): {VTF_TOTAL_TOP4_UNIQUE} người</strong> · Tổng toàn bộ
-                    8 Danh sách: <strong>{VTF_ALL_8_LISTS_ITEMS.length} hồ sơ</strong>
+                    7 Danh sách: <strong>{VTF_ALL_8_LISTS_ITEMS.length} hồ sơ</strong>
                   </span>
                 </div>
                 <div className="total-bar-right">
@@ -1326,7 +1325,7 @@ export function App() {
                       setShowAllDirectory(false);
                     }}
                   >
-                    Xem Tất Cả 8 Danh Sách ({VTF_ALL_8_LISTS_ITEMS.length})
+                    Xem Tất Cả 7 Danh Sách ({VTF_ALL_8_LISTS_ITEMS.length})
                   </button>
                 </div>
               </div>
@@ -1341,7 +1340,7 @@ export function App() {
                   value={dirSearch}
                   onChange={(e) => setDirSearch(e.target.value)}
                   placeholder="Tìm theo họ tên, đơn vị/địa phương (TP.HCM, Hà Nội, An Giang, Đồng Tháp...), đẳng cấp, thành tích..."
-                  aria-label="Tìm kiếm trong 8 danh sách nhân sự 30 năm VTF"
+                  aria-label="Tìm kiếm trong 7 danh sách nhân sự 30 năm VTF"
                 />
                 {dirSearch && (
                   <button
@@ -1359,7 +1358,7 @@ export function App() {
                 <div className="dir-group-tabs">
                   {[
                     { id: 'top4', label: `4 DS TOP (${VTF_TOTAL_TOP4_UNIQUE} Không trùng)` },
-                    { id: 'all8', label: `Tất cả 8 DS (${VTF_ALL_8_LISTS_ITEMS.length})` },
+                    { id: 'all8', label: `Tất cả 7 DS (${VTF_ALL_8_LISTS_ITEMS.length})` },
                     { id: 'ds1_pioneers', label: `DS1 · CB & Võ sư Cống hiến (${dsCount('ds1_pioneers')})` },
                     { id: 'ds2_champions', label: `DS2 · HLV & VĐV Xuất sắc (${dsCount('ds2_champions')})` },
                     { id: 'ds3_technical_referees', label: `DS3 · HĐKT & Trọng tài (${dsCount('ds3_technical_referees')})` },
@@ -1367,7 +1366,6 @@ export function App() {
                     { id: 'ds5_current_hdkt', label: `DS5 · HĐKT Hiện nay (${dsCount('ds5_current_hdkt')})` },
                     { id: 'ds6_national_referees', label: `DS6 · Trọng tài C1-C2 (${dsCount('ds6_national_referees')})` },
                     { id: 'ds7_vtf_dan_6_7', label: `DS7 · Đẳng 6-7 VTF (${dsCount('ds7_vtf_dan_6_7')})` },
-                    { id: 'ds8_kukkiwon_dan_7_plus', label: `DS8 · Đẳng 7+ Kukkiwon (${dsCount('ds8_kukkiwon_dan_7_plus')})` },
                   ].map((g) => (
                     <button
                       key={g.id}
@@ -1422,7 +1420,7 @@ export function App() {
                 sơ trong danh sách đang chọn
               </span>
               <span className="meta-note">
-                * Dữ liệu đồng bộ 100% từ bảng Tổng hợp 8 Danh sách Kỷ niệm 30 năm VTF (1996 – 2026)
+                * Dữ liệu đồng bộ 100% từ bảng Tổng hợp 7 Danh sách Kỷ niệm 30 năm VTF (1996 – 2026)
               </span>
             </div>
 
@@ -2285,7 +2283,7 @@ export function App() {
               </li>
               <li>
                 <button type="button" onClick={() => scrollToSection('directory-120')}>
-                  8 Danh Sách Nhân Sự 30 Năm ({VTF_TOTAL_TOP4_UNIQUE} TOP + {VTF_ALL_8_LISTS_ITEMS.length} Hồ sơ)
+                  7 Danh Sách Nhân Sự 30 Năm ({VTF_TOTAL_TOP4_UNIQUE} TOP + {VTF_ALL_8_LISTS_ITEMS.length} Hồ sơ)
                 </button>
               </li>
               <li>

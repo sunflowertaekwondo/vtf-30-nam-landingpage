@@ -1,5 +1,5 @@
 // Auto-generated from Google Sheet: 1KkX9yWIAV3kcActDIkDrzIFd-uFxkXbjJn68uLZzWzQ
-// TỔNG HỢP NHÂN SỰ KỶ NIỆM 30 NĂM VTF (1996-2026) - Đầy đủ 8 Danh sách
+// TỔNG HỢP NHÂN SỰ KỶ NIỆM 30 NĂM VTF (1996-2026) - 7 Danh sách (DS8 đã bỏ khỏi trang ngày 10/12/2026)
 
 export type VtfListGroupId =
   | 'ds1_pioneers'
@@ -8,8 +8,7 @@ export type VtfListGroupId =
   | 'ds4_local_masters'
   | 'ds5_current_hdkt'
   | 'ds6_national_referees'
-  | 'ds7_vtf_dan_6_7'
-  | 'ds8_kukkiwon_dan_7_plus';
+  | 'ds7_vtf_dan_6_7';
 
 export interface VtfListSummaryRow {
   stt: number;
@@ -99,15 +98,6 @@ export const VTF_8_LISTS_SUMMARY: VtfListSummaryRow[] = [
     "title": "HLV đạt 6, 7 Đẳng VTF",
     "count": 246,
     "note": "Danh sách đầy đủ, đánh dấu trùng",
-    "isTop4": false
-  },
-  {
-    "stt": 8,
-    "groupId": "ds8_kukkiwon_dan_7_plus",
-    "code": "DS8",
-    "title": "HLV đạt từ 7 Đẳng Kukkiwon",
-    "count": 5,
-    "note": "Danh sách chức năng, có trùng",
     "isTop4": false
   }
 ];
@@ -6833,81 +6823,6 @@ export const VTF_ALL_8_LISTS_ITEMS: VtfDirectoryPerson[] = [
     "branch": "Hệ B - Di sản",
     "danOrLevel": "6 Đẳng VTF",
     "inHigherList": false,
-    "photo": ""
-  },
-  {
-    "id": "ds8-1",
-    "stt": 1,
-    "name": "Trương Ngọc Để",
-    "locality": "",
-    "role": "9 Đẳng Kukkiwon",
-    "highlight": "",
-    "group": "ds8_kukkiwon_dan_7_plus",
-    "groupCode": "DS8",
-    "groupLabel": "DS8 · HLV Đạt Từ 7 Đẳng Kukkiwon",
-    "branch": "Hệ B - Di sản",
-    "danOrLevel": "9 Đẳng Kukkiwon",
-    "inHigherList": true,
-    "photo": "/images/truong-ngoc-de-9-dan-kukkiwon.jpg"
-  },
-  {
-    "id": "ds8-2",
-    "stt": 2,
-    "name": "Đại võ sư Nguyễn Thanh Huy (8 Đẳng Kukkiwon)",
-    "locality": "",
-    "role": "8 Đẳng Kukkiwon",
-    "highlight": "",
-    "group": "ds8_kukkiwon_dan_7_plus",
-    "groupCode": "DS8",
-    "groupLabel": "DS8 · HLV Đạt Từ 7 Đẳng Kukkiwon",
-    "branch": "Hệ B - Di sản",
-    "danOrLevel": "8 Đẳng Kukkiwon",
-    "inHigherList": true,
-    "photo": "/images/dai-vo-su-nguyen-thanh-huy.jpg"
-  },
-  {
-    "id": "ds8-3",
-    "stt": 3,
-    "name": "Nguyễn Quốc Tâm",
-    "locality": "",
-    "role": "8 Đẳng Kukkiwon",
-    "highlight": "",
-    "group": "ds8_kukkiwon_dan_7_plus",
-    "groupCode": "DS8",
-    "groupLabel": "DS8 · HLV Đạt Từ 7 Đẳng Kukkiwon",
-    "branch": "Hệ B - Di sản",
-    "danOrLevel": "8 Đẳng Kukkiwon",
-    "inHigherList": true,
-    "photo": ""
-  },
-  {
-    "id": "ds8-4",
-    "stt": 4,
-    "name": "Đào Phúc Thế",
-    "locality": "",
-    "role": "8 Đẳng Kukkiwon",
-    "highlight": "",
-    "group": "ds8_kukkiwon_dan_7_plus",
-    "groupCode": "DS8",
-    "groupLabel": "DS8 · HLV Đạt Từ 7 Đẳng Kukkiwon",
-    "branch": "Hệ B - Di sản",
-    "danOrLevel": "8 Đẳng Kukkiwon",
-    "inHigherList": true,
-    "photo": ""
-  },
-  {
-    "id": "ds8-5",
-    "stt": 5,
-    "name": "Nguyễn Trường Hoàng",
-    "locality": "",
-    "role": "7 Đẳng Kukkiwon",
-    "highlight": "",
-    "group": "ds8_kukkiwon_dan_7_plus",
-    "groupCode": "DS8",
-    "groupLabel": "DS8 · HLV Đạt Từ 7 Đẳng Kukkiwon",
-    "branch": "Hệ B - Di sản",
-    "danOrLevel": "7 Đẳng Kukkiwon",
-    "inHigherList": true,
     "photo": ""
   }
 ];
