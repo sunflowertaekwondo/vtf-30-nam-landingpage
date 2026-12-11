@@ -346,7 +346,7 @@ export function retrieveWebsiteKnowledge(query: string): RetrievedKnowledge {
     addLink({ label: 'Thông điệp Lãnh đạo & Thư chúc mừng Cục TDTT', sectionId: 'messages-honor' });
     addLink({
       label: 'Tải Thư chúc mừng Cục TDTT (.DOCX)',
-      href: '/docs/Cuc_TDTT_Thu_Chuc_Mung_VTF_30_Nam.docx',
+      href: '/docs/Cuc_TDTT_Thu_Chuc_Mung_VTF_30_Nam_Ky_Yeu.docx',
     });
     addLink({
       label: 'Tải Báo cáo 30 năm Chủ tịch VTF (.DOCX)',

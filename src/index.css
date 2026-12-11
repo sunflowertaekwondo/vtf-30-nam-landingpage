@@ -1160,9 +1160,8 @@ textarea {
   border-top: 5px solid var(--brand-primary);
 }
 
-/* Thẻ lời chúc mừng của Chủ tịch Danh dự ATU: trải hết hàng thứ hai */
+/* Thẻ lời chúc mừng của Chủ tịch Danh dự ATU */
 .honor-letter-card.atu-card {
-  grid-column: 1 / -1;
   border-top: 5px solid var(--brand-cta);
 }
 
@@ -5203,5 +5202,213 @@ a.hof-profile-btn:focus-visible {
   .katelinh-input-bar input {
     font-size: 16px; /* Prevents iOS Safari auto-zoom on input focus */
     padding: 8px 10px;
+  }
+}
+
+/* =========================================================
+   TƯ LIỆU KỶ YẾU 30 NĂM
+========================================================= */
+.ky-yeu-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 34px;
+}
+
+.ky-yeu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.ky-yeu-feature,
+.ky-yeu-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+.ky-yeu-feature:hover,
+.ky-yeu-card:hover {
+  border-color: var(--brand-primary);
+}
+
+.ky-yeu-feature img,
+.ky-yeu-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.ky-yeu-card img {
+  aspect-ratio: 4 / 3;
+}
+
+.ky-yeu-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 14px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.ky-yeu-card-text strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.ky-yeu-feature strong {
+  font-size: 1.15rem;
+}
+
+.ky-yeu-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+}
+
+.ky-yeu-subhead {
+  margin-bottom: 16px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+/* Khung đọc bài dài: nút đóng luôn nhìn thấy khi cuộn */
+.ky-yeu-reader .modal-close-btn {
+  position: sticky;
+  top: -16px;
+  float: right;
+  margin: -16px -16px 8px 8px;
+  z-index: 2;
+}
+
+.ky-yeu-reader .speech-paper-sheet {
+  clear: both;
+}
+
+.ky-yeu-portrait {
+  width: 160px;
+  height: 160px;
+}
+
+.ky-yeu-body p {
+  white-space: pre-line;
+}
+
+.ky-yeu-body h4 {
+  margin-top: 8px;
+  text-align: left;
+  font-size: 1rem;
+  color: #B91C1C;
+}
+
+.ky-yeu-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-top: 22px;
+}
+
+.ky-yeu-photo {
+  margin: 0;
+}
+
+.ky-yeu-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.ky-yeu-photo figcaption,
+.ky-yeu-source {
+  margin-top: 6px;
+  text-align: left;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #574B45;
+}
+
+.ky-yeu-source {
+  margin-top: 18px;
+  font-style: italic;
+}
+
+.ky-yeu-reader mark {
+  background-color: #FDE68A;
+  color: inherit;
+}
+
+/* Liên kết tới bài kỷ yếu trên thẻ từng người */
+.dir-ky-yeu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 0.78rem;
+}
+
+.dir-ky-yeu-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  color: var(--text-muted);
+}
+
+.dir-ky-yeu button {
+  min-height: 32px;
+  padding: 4px 10px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--brand-primary);
+  background-color: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.dir-ky-yeu button:hover {
+  border-color: var(--brand-primary);
+}
+
+@media (max-width: 768px) {
+  .ky-yeu-features {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ky-yeu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .ky-yeu-card-text {
+    padding: 9px 10px 11px;
+    font-size: 0.76rem;
+  }
+  .ky-yeu-card-text strong {
+    font-size: 0.86rem;
+  }
+  .ky-yeu-photos {
+    grid-template-columns: 1fr;
+  }
+  .ky-yeu-reader .speech-verbatim-content {
+    text-align: left;
   }
 }

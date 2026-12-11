@@ -180,3 +180,36 @@ test('3d. Mỗi tiểu sử phải gắn đúng một người trong danh sách 
     assert.ok(fs.existsSync(path.join(rootDir, 'public', file)), `thiếu ảnh ${file}`);
   }
 });
+
+test('3e. Chân dung và bài kỷ yếu phải gắn đúng người, đủ ảnh, đủ bài', () => {
+  const data = (name) => fs.readFileSync(path.join(rootDir, 'src', 'data', name), 'utf8').replace(/\r\n/g, '\n');
+  const lists = data('vtf8ListsData.ts');
+  const eq = lists.indexOf('= [', lists.indexOf('export const VTF_ALL_8_LISTS_ITEMS')) + 2;
+  const items = JSON.parse(lists.slice(eq, lists.indexOf('\n];', eq) + 2));
+  const keys = new Set(items.map((p) => `${p.group}|${p.name}|${p.locality || ''}`));
+  const hasFile = (file) => assert.ok(fs.existsSync(path.join(rootDir, 'public', file)), `thiếu tệp ${file}`);
+
+  const portraits = [...data('vtfPortraits.ts').matchAll(/["'](ds\d_[^"'|]+\|[^"']+)["']:\s*["']([^"']+)["']/g)];
+  assert.ok(portraits.length >= 100, `chỉ đọc được ${portraits.length} chân dung`);
+  for (const [, key, file] of portraits) {
+    assert.equal(items.filter((p) => `${p.group}|${p.name}|${p.locality || ''}` === key).length, 1, `chân dung không khớp người: ${key}`);
+    hasFile(file);
+  }
+
+  const articles = data('kyYeuArticles.ts');
+  const docs = JSON.parse(articles.slice(articles.indexOf('= [') + 2, articles.lastIndexOf('\n];') + 2));
+  const ids = new Set(docs.map((d) => d.id));
+  assert.equal(docs.length, 21);
+  for (const doc of docs) for (const photo of doc.photos) hasFile(photo.src);
+  assert.ok(!/Ghi chú biên tập/i.test(articles), 'còn ghi chú biên tập nội bộ trong bài');
+
+  const index = data('kyYeuIndex.ts');
+  const mentions = [...index.slice(index.indexOf('KY_YEU_MENTIONS')).matchAll(/^ {2}(".*?"): (\[.*?\]),$/gm)];
+  assert.ok(mentions.length > 0);
+  for (const [, key, list] of mentions) {
+    assert.ok(keys.has(JSON.parse(key)), `bài kỷ yếu gắn vào người không có trong danh sách: ${key}`);
+    for (const id of JSON.parse(list)) assert.ok(ids.has(id), `không có bài ${id}`);
+  }
+  for (const [, file] of data('kyYeuLetters.ts').matchAll(/"(?:portrait|logo)": "([^"]+)"/g)) hasFile(file);
+  hasFile('/docs/Cuc_TDTT_Thu_Chuc_Mung_VTF_30_Nam_Ky_Yeu.docx');
+});

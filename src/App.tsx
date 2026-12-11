@@ -51,7 +51,20 @@ import {
   VtfListGroupId,
 } from './data/vtf8ListsData';
 import { VTF_PROFILES, VtfProfile } from './data/vtfProfiles';
+import { VTF_PORTRAITS, VTF_GROUP_SHOTS } from './data/vtfPortraits';
 import { LEE_SPEECH_VI, LEE_SPEECH_EN } from './data/leeSpeech';
+import { CUC_TDTT_LETTER } from './data/kyYeuLetters';
+import { KY_YEU_LABELS, KY_YEU_MENTIONS } from './data/kyYeuIndex';
+import { KyYeuLetterCard, KyYeuReader, KyYeuSection, KyYeuTarget } from './components/KyYeu';
+
+// Bỏ học hàm, danh xưng và phần trong ngoặc để tìm tên trong bài kỷ yếu.
+const plainName = (name: string): string =>
+  name
+    .replace(/\([^)]*\)/g, ' ')
+    .trim()
+    .replace(/^(Đại võ sư|Võ sư|Cố Võ sư|Cố|VS|GS|TS)\.?\s+/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 // Số người của từng danh sách lấy thẳng từ dữ liệu, không gõ tay.
 const dsCount = (id: VtfListGroupId): number => VTF_8_LISTS_SUMMARY.find((r) => r.groupId === id)?.count ?? 0;
@@ -146,6 +159,7 @@ export function App() {
   >('all');
   const [selectedHofMember, setSelectedHofMember] = useState<HallOfFameMember | null>(null);
   const [openProfile, setOpenProfile] = useState<VtfProfile | null>(null);
+  const [kyYeu, setKyYeu] = useState<KyYeuTarget | null>(null);
   const [activeSpeechDoc, setActiveSpeechDoc] = useState<'cuc_tdtt' | 'chu_tich_vtf' | 'gs_lee' | null>(null);
 
   // Directory 8 Lists filter & search
@@ -608,6 +622,9 @@ export function App() {
             <button type="button" onClick={() => scrollToSection('gala-yearbook')}>
               Đêm Gala 19/12/2026 & Kỷ yếu 120 Trang
             </button>
+            <button type="button" onClick={() => scrollToSection('ky-yeu')}>
+              Tư liệu Kỷ yếu: Album & các tỉnh, đơn vị
+            </button>
             <button type="button" onClick={() => scrollToSection('cong-cu-tuong-tac')}>
               Công cụ Tự chấm điểm Vinh danh 036/VTF
             </button>
@@ -798,7 +815,7 @@ export function App() {
           <div className="container">
             <div className="section-header-center">
               <span className="section-eyebrow">THÔNG ĐIỆP LỊCH SỬ & GHI NHẬN CẤP NHÀ NƯỚC</span>
-              <h2 className="section-h2">Lời Chúc Mừng Của Cục TDTT, Chủ Tịch Danh Dự ATU & Tâm Huyết Chủ Tịch VTF</h2>
+              <h2 className="section-h2">Lời Chúc Mừng Từ Cục TDTT, WT, ATU & Tâm Huyết Chủ Tịch VTF</h2>
               <p className="section-subtitle">
                 Sự ghi nhận trang trọng từ cơ quan quản lý Nhà nước và lời tri ân gửi tới các thế hệ tiền bối, võ sư,
                 HLV, trọng tài và hàng triệu môn sinh trên khắp mọi miền Tổ quốc.
@@ -827,14 +844,10 @@ export function App() {
                 </div>
 
                 <blockquote className="letter-quote-body">
-                  “Nhân dịp kỷ niệm 30 năm thành lập Liên đoàn Taekwondo Việt Nam (22/12/1996 – 22/12/2026), thay mặt
-                  lãnh đạo Cục Thể dục thể thao Việt Nam và với tình cảm cá nhân, tôi thân ái gửi tới Liên đoàn
-                  Taekwondo Việt Nam, các thế hệ lãnh đạo, cán bộ, huấn luyện viên, trọng tài, vận động viên và những
-                  người đã, đang đóng góp cho sự phát triển của Taekwondo Việt Nam lời chúc mừng tốt đẹp nhất.
+                  “{CUC_TDTT_LETTER[0]}
                   <br />
                   <br />
-                  Cục Thể dục thể thao Việt Nam trân trọng ghi nhận và đánh giá cao những đóng góp của Liên đoàn
-                  Taekwondo Việt Nam trong sự nghiệp phát triển môn Taekwondo nói riêng và thể thao Việt Nam nói chung…”
+                  {CUC_TDTT_LETTER[2]}”
                 </blockquote>
 
                 <div className="letter-highlight-points">
@@ -858,7 +871,7 @@ export function App() {
                     <span>Xem Nguyên Văn Toàn Bộ Thư Chúc Mừng</span>
                   </button>
                   <a
-                    href="/docs/Cuc_TDTT_Thu_Chuc_Mung_VTF_30_Nam.docx"
+                    href="/docs/Cuc_TDTT_Thu_Chuc_Mung_VTF_30_Nam_Ky_Yeu.docx"
                     download="Cuc_TDTT_Thu_Chuc_Mung_VTF_30_Nam.docx"
                     className="btn-download-speech-doc"
                   >
@@ -927,6 +940,14 @@ export function App() {
                     <FileText size={16} />
                     <span>Xem Nguyên Văn Toàn Bộ Bài Phát Biểu</span>
                   </button>
+                  <button
+                    type="button"
+                    className="btn-download-speech-doc"
+                    onClick={() => setKyYeu({ kind: 'doc', id: 'chu-tich' })}
+                  >
+                    <BookOpen size={15} />
+                    <span>Đọc bài “Taekwondo Việt Nam sau 30 năm”</span>
+                  </button>
                   <a
                     href="/docs/VTF_Bao_Cao_Thanh_Tich_30_Nam_Chu_Tich_Truong_Ngoc_De.docx"
                     download="VTF_Bao_Cao_Thanh_Tich_30_Nam_Chu_Tich_Truong_Ngoc_De.docx"
@@ -938,7 +959,10 @@ export function App() {
                 </div>
               </article>
 
-              {/* Card 3: ATU Honorary President Prof. Lee Kyu Seok */}
+              <KyYeuLetterCard id="wt" onOpen={setKyYeu} />
+              <KyYeuLetterCard id="atu" onOpen={setKyYeu} />
+
+              {/* Card 5: ATU Honorary President Prof. Lee Kyu Seok */}
               <article className="honor-letter-card atu-card">
                 <div className="letter-seal-header">
                   <img
@@ -976,6 +1000,8 @@ export function App() {
                   </button>
                 </div>
               </article>
+
+              <KyYeuLetterCard id="atf" onOpen={setKyYeu} />
             </div>
           </div>
         </section>
@@ -1475,7 +1501,10 @@ export function App() {
                     ? `${nameParts[0][0]}${nameParts[nameParts.length - 1][0]}`.toUpperCase()
                     : cleanName.slice(0, 2).toUpperCase();
                 const profile = VTF_PROFILES[`${person.group}|${person.name}`];
-                const avatar = person.photo || profile?.avatar;
+                const portrait = VTF_PORTRAITS[`${person.group}|${person.name}|${person.locality || ''}`];
+                const ownPhoto = person.photo && !VTF_GROUP_SHOTS.has(person.photo) ? person.photo : '';
+                const avatar = ownPhoto || profile?.avatar || portrait || person.photo;
+                const mentioned = KY_YEU_MENTIONS[`${person.group}|${person.name}|${person.locality || ''}`];
                 return (
                   <div
                     key={person.id}
@@ -1543,6 +1572,22 @@ export function App() {
                         <span>Xem tiểu sử & ảnh tư liệu</span>
                         <ChevronRight size={15} />
                       </button>
+                    )}
+                    {mentioned && (
+                      <div className="dir-ky-yeu">
+                        <span className="dir-ky-yeu-label">
+                          <BookOpen size={13} /> Kỷ yếu nhắc đến:
+                        </span>
+                        {mentioned.map((id) => (
+                          <button
+                            key={id}
+                            type="button"
+                            onClick={() => setKyYeu({ kind: 'doc', id, highlight: plainName(person.name) })}
+                          >
+                            {KY_YEU_LABELS[id]}
+                          </button>
+                        ))}
+                      </div>
                     )}
                     <div className="dir-person-footer">
                       <span className="dir-group-label">{person.groupLabel}</span>
@@ -1800,6 +1845,8 @@ export function App() {
             )}
           </div>
         </section>
+
+        <KyYeuSection onOpen={setKyYeu} />
 
         {/* =========================================================
             SECTION 7: GALLERY TƯ LIỆU & HÌNH ẢNH THỰC TẾ
@@ -2337,6 +2384,11 @@ export function App() {
                 </button>
               </li>
               <li>
+                <button type="button" onClick={() => scrollToSection('ky-yeu')}>
+                  Tư liệu Kỷ yếu 30 năm (album, các tỉnh, đơn vị)
+                </button>
+              </li>
+              <li>
                 <button type="button" onClick={() => scrollToSection('cong-cu-tuong-tac')}>
                   Công cụ Tự chấm điểm 036/VTF
                 </button>
@@ -2489,6 +2541,8 @@ export function App() {
           </div>
         </div>
       )}
+
+      {kyYeu && <KyYeuReader target={kyYeu} onClose={() => setKyYeu(null)} />}
 
       {/* =========================================================
           MODAL 2: PHOTO LIGHTBOX
@@ -2743,57 +2797,25 @@ export function App() {
                 </div>
 
                 <div className="speech-verbatim-content">
-                  <p>
-                    Nhân dịp kỷ niệm 30 năm thành lập Liên đoàn Taekwondo Việt Nam (22/12/1996 – 22/12/2026), thay mặt
-                    lãnh đạo Cục Thể dục thể thao Việt Nam và với tình cảm cá nhân, tôi thân ái gửi tới Liên đoàn
-                    Taekwondo Việt Nam, các thế hệ lãnh đạo, cán bộ, huấn luyện viên, trọng tài, vận động viên và những
-                    người đã, đang đóng góp cho sự phát triển của Taekwondo Việt Nam lời chúc mừng tốt đẹp nhất.
-                  </p>
-                  <p>
-                    Ba mươi năm xây dựng và phát triển là một chặng đường đáng trân trọng, ghi dấu những nỗ lực, tâm
-                    huyết và đóng góp của các thế hệ cán bộ quản lý, huấn luyện viên, trọng tài, vận động viên và những
-                    người làm công tác Taekwondo trên cả nước. Từ những ngày đầu thành lập, Liên đoàn Taekwondo Việt Nam
-                    đã từng bước củng cố tổ chức, phát triển phong trào, xây dựng lực lượng vận động viên, huấn luyện
-                    viên, trọng tài; đồng thời tích cực phối hợp với các cơ quan quản lý nhà nước và các tổ chức
-                    Taekwondo quốc tế, góp phần đưa Taekwondo Việt Nam ngày càng khẳng định vị trí trong đời sống thể
-                    thao nước nhà và trên đấu trường quốc tế.
-                  </p>
-                  <p>
-                    Cục Thể dục thể thao Việt Nam trân trọng ghi nhận và đánh giá cao những đóng góp của Liên đoàn
-                    Taekwondo Việt Nam trong sự nghiệp phát triển môn Taekwondo nói riêng và thể thao Việt Nam nói
-                    chung. Những thành tích mà các thế hệ vận động viên Taekwondo Việt Nam đạt được tại các đấu trường
-                    khu vực, châu lục và quốc tế trong thời gian qua là kết quả của sự nỗ lực, đoàn kết và trách nhiệm
-                    của cả hệ thống, trong đó có vai trò quan trọng của Liên đoàn trong công tác tổ chức, quản lý, đào
-                    tạo, phát triển phong trào và xây dựng lực lượng.
-                  </p>
-                  <p>
-                    Bước vào giai đoạn phát triển mới, Cục Thể dục thể thao Việt Nam tin tưởng Liên đoàn Taekwondo Việt
-                    Nam sẽ tiếp tục phát huy những kết quả đã đạt được, đổi mới mạnh mẽ phương thức hoạt động, nâng cao
-                    chất lượng công tác quản lý, đào tạo và huấn luyện; quan tâm phát triển phong trào Taekwondo rộng
-                    khắp trong cả nước, đồng thời tập trung xây dựng lực lượng vận động viên thành tích cao, hướng tới
-                    những thành tích cao hơn tại các đấu trường khu vực, châu lục và thế giới. Cục Thể dục thể thao Việt
-                    Nam sẽ tiếp tục đồng hành, phối hợp và tạo điều kiện thuận lợi để Liên đoàn thực hiện tốt các nhiệm
-                    vụ được giao, đóng góp tích cực vào sự phát triển của thể thao Việt Nam.
-                  </p>
-                  <p>
-                    Nhân dịp ý nghĩa này, chúc Liên đoàn Taekwondo Việt Nam ngày càng phát triển vững mạnh; chúc các thế
-                    hệ cán bộ, huấn luyện viên, trọng tài, vận động viên và những người làm công tác Taekwondo trên cả
-                    nước luôn mạnh khỏe, đoàn kết, tâm huyết và đạt nhiều thành tích mới. Chúc Taekwondo Việt Nam tiếp
-                    tục khẳng định vị thế, vươn xa trên đấu trường quốc tế và đóng góp nhiều hơn nữa cho sự nghiệp phát
-                    triển thể dục thể thao nước nhà.
-                  </p>
+                  <p>Kính gửi: LIÊN ĐOÀN TAEKWONDO VIỆT NAM.</p>
+                  {CUC_TDTT_LETTER.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                  <p>Trân trọng./.</p>
                 </div>
 
                 <div className="speech-signature-block">
                   <div className="sig-col">
                     <span className="sig-role">CỤC TRƯỞNG</span>
+                    <span className="sig-subrole">Cục Thể dục thể thao Việt Nam</span>
+                    <span className="sig-subrole">Phó Chủ tịch thường trực Ủy ban Olympic Việt Nam</span>
                     <strong className="sig-name">Nguyễn Danh Hoàng Việt</strong>
                   </div>
                 </div>
 
                 <div className="speech-modal-footer">
                   <a
-                    href="/docs/Cuc_TDTT_Thu_Chuc_Mung_VTF_30_Nam.docx"
+                    href="/docs/Cuc_TDTT_Thu_Chuc_Mung_VTF_30_Nam_Ky_Yeu.docx"
                     download="Cuc_TDTT_Thu_Chuc_Mung_VTF_30_Nam.docx"
                     className="btn-primary-gold"
                   >
