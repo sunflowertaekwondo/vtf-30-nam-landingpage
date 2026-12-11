@@ -50,6 +50,7 @@ import {
   VTF_TOTAL_TOP4_UNIQUE,
   VtfListGroupId,
 } from './data/vtf8ListsData';
+import { VTF_PROFILES, VtfProfile } from './data/vtfProfiles';
 
 // Số người của từng danh sách lấy thẳng từ dữ liệu, không gõ tay.
 const dsCount = (id: VtfListGroupId): number => VTF_8_LISTS_SUMMARY.find((r) => r.groupId === id)?.count ?? 0;
@@ -143,6 +144,7 @@ export function App() {
     'all' | 'lifetime' | 'leadership' | 'coach' | 'athlete' | 'international'
   >('all');
   const [selectedHofMember, setSelectedHofMember] = useState<HallOfFameMember | null>(null);
+  const [openProfile, setOpenProfile] = useState<VtfProfile | null>(null);
   const [activeSpeechDoc, setActiveSpeechDoc] = useState<'cuc_tdtt' | 'chu_tich_vtf' | null>(null);
 
   // Directory 8 Lists filter & search
@@ -1432,6 +1434,8 @@ export function App() {
                   nameParts.length >= 2
                     ? `${nameParts[0][0]}${nameParts[nameParts.length - 1][0]}`.toUpperCase()
                     : cleanName.slice(0, 2).toUpperCase();
+                const profile = VTF_PROFILES[`${person.group}|${person.name}`];
+                const avatar = person.photo || profile?.avatar;
                 return (
                   <div
                     key={person.id}
@@ -1463,9 +1467,9 @@ export function App() {
                     </div>
 
                     <div className="dir-person-main">
-                      {person.photo ? (
+                      {avatar ? (
                         <img
-                          src={person.photo}
+                          src={avatar}
                           alt={person.name}
                           className="dir-person-avatar"
                           width={52}
@@ -1494,6 +1498,12 @@ export function App() {
                     </div>
 
                     {person.highlight && <p className="dir-person-highlight">{person.highlight}</p>}
+                    {profile && (
+                      <button type="button" className="dir-profile-btn" onClick={() => setOpenProfile(profile)}>
+                        <span>Xem tiểu sử & ảnh tư liệu</span>
+                        <ChevronRight size={15} />
+                      </button>
+                    )}
                     <div className="dir-person-footer">
                       <span className="dir-group-label">{person.groupLabel}</span>
                       {person.inHigherList && (
@@ -2382,6 +2392,60 @@ export function App() {
                 <ChevronRight size={15} />
               </a>
             )}
+          </div>
+        </div>
+      )}
+
+      {openProfile && (
+        <div
+          className="vtf-modal-backdrop"
+          onClick={() => setOpenProfile(null)}
+          onKeyDown={(e) => e.key === 'Escape' && setOpenProfile(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="profile-modal-title"
+        >
+          <div className="vtf-modal-card profile-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="modal-close-btn"
+              onClick={() => setOpenProfile(null)}
+              aria-label="Đóng cửa sổ"
+              autoFocus
+            >
+              <X size={20} />
+            </button>
+            <h3 id="profile-modal-title" className="profile-title">
+              {openProfile.heading}
+            </h3>
+            <p className="profile-subtitle">{openProfile.subheading}</p>
+            <blockquote className="hof-modal-quote">{openProfile.intro}</blockquote>
+            <div className="profile-body">
+              {openProfile.blocks.map((block, i) =>
+                Array.isArray(block) ? (
+                  <ul key={i}>
+                    {block.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p key={i}>{block}</p>
+                )
+              )}
+            </div>
+            {openProfile.photos.map((photo) => (
+              <figure key={photo.src} className="profile-photo">
+                <img
+                  src={photo.src}
+                  alt={photo.caption}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                />
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
+            ))}
+            <p className="profile-source">{openProfile.source}</p>
           </div>
         </div>
       )}

@@ -165,3 +165,18 @@ test('5. [Performance Gate G6.01] Code splitting keeps all JS chunks under 500 K
     }
   }
 });
+
+test('3d. Mỗi tiểu sử phải gắn đúng một người trong danh sách và đủ ảnh', () => {
+  const src = fs.readFileSync(path.join(rootDir, 'src', 'data', 'vtf8ListsData.ts'), 'utf8').replace(/\r\n/g, '\n');
+  const eq = src.indexOf('= [', src.indexOf('export const VTF_ALL_8_LISTS_ITEMS')) + 2;
+  const items = JSON.parse(src.slice(eq, src.indexOf('\n];', eq) + 2));
+  const profiles = fs.readFileSync(path.join(rootDir, 'src', 'data', 'vtfProfiles.ts'), 'utf8');
+  const keys = [...profiles.matchAll(/'(ds\d_[a-z0-9_]+)\|([^']+)':/g)];
+  assert.ok(keys.length > 0);
+  for (const [, group, name] of keys) {
+    assert.equal(items.filter((p) => p.group === group && p.name === name).length, 1, `không tìm thấy ${name} trong ${group}`);
+  }
+  for (const [, file] of profiles.matchAll(/(?:src|avatar): '(\/images\/[^']+)'/g)) {
+    assert.ok(fs.existsSync(path.join(rootDir, 'public', file)), `thiếu ảnh ${file}`);
+  }
+});

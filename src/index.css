@@ -2435,6 +2435,79 @@ a.hof-profile-btn:focus-visible {
   text-align: center;
 }
 
+/* Tiểu sử & ảnh tư liệu trên thẻ danh sách */
+.dir-profile-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 40px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--brand-primary);
+  background: transparent;
+  color: var(--brand-primary);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Tiểu sử dài: nút đóng luôn nhìn thấy khi cuộn */
+.profile-modal .modal-close-btn {
+  position: sticky;
+  top: -12px;
+  float: right;
+  margin: -12px -12px 8px 8px;
+  z-index: 1;
+}
+
+.profile-title {
+  font-size: 1.35rem;
+}
+
+.profile-subtitle {
+  margin-bottom: 14px;
+  color: var(--text-secondary);
+}
+
+.profile-body {
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.profile-body p {
+  margin-bottom: 10px;
+}
+
+.profile-body ul {
+  margin: 0 0 12px 20px;
+}
+
+.profile-photo {
+  margin: 16px 0 0;
+}
+
+.profile-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.profile-photo figcaption,
+.profile-source {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.profile-source {
+  margin-top: 14px;
+  font-style: italic;
+}
+
 /* =========================================================
    SECTION 6: GALA & YEARBOOK
 ========================================================= */
