@@ -102,7 +102,7 @@ const MASTER_VTF_WEBSITE_SUMMARY = `
   + DS7: HLV & Võ sư đạt 6–7 Đẳng VTF toàn quốc (${VTF_8_LISTS_SUMMARY.find((s) => s.groupId === 'ds7_vtf_dan_6_7')?.count} người).
 - Đại lễ Gala "Đêm Ngọn Lửa Huyền Thoại" & Kỷ yếu 120 trang (Mục #gala-yearbook):
   + Thời gian Gala: 18:00 – 21:30 Thứ Bảy, ngày 19/12/2026 tại TP.HCM (NTĐ Quân khu 7 / KS Tân Sơn Nhất).
-  + Kỷ yếu 120 trang (6 phần) + 50 cuốn Bản Vàng giới hạn có chữ ký Chủ tịch WT Chungwon Choue, Chủ tịch ATU Lee Kyu-seok, Chủ tịch VTF Trương Ngọc Để gây Quỹ Ngọn lửa Olympic.
+  + Kỷ yếu 120 trang (6 phần) + 50 cuốn Bản Vàng giới hạn có chữ ký Chủ tịch WT Chungwon Choue, Chủ tịch Danh dự ATU Lee Kyu-seok, Chủ tịch VTF Trương Ngọc Để gây Quỹ Ngọn lửa Olympic.
 - Văn bản pháp lý & Thời hạn nộp hồ sơ (Mục #cong-cu-tuong-tac & #portal-register):
   + Bản Tiêu chí số 036/VTF (04/04/2026): Chia 2 hệ độc lập Hệ A (Đỉnh cao) và Hệ B (Di sản phong trào), thang điểm 100.
   + Thông báo số 038/TB-VTF (06/04/2026): Hạn chót nộp hồ sơ khen thưởng 30 năm là 30/10/2026.
@@ -383,7 +383,7 @@ export function retrieveWebsiteKnowledge(query: string): RetrievedKnowledge {
       addLink({ label: `Tải ${doc.code} (PDF)`, href: doc.fileUrl });
     });
     contextParts.push(
-      `[Văn bản Pháp lý & Sự kiện Gala 30 Năm]: Đại lễ Gala "Đêm Ngọn Lửa Huyền Thoại" diễn ra lúc 18:00–21:30 ngày 19/12/2026 tại TP.HCM (NTĐ Quân khu 7 / KS Tân Sơn Nhất) gồm 5 chương (${GALA_PROGRAM_CHAPTERS.map((c) => c.title).join(', ')}). Kỷ yếu 120 trang (${YEARBOOK_STRUCTURE.length} phần) kèm 50 Bản Vàng giới hạn có chữ ký Chủ tịch WT Chungwon Choue, Chủ tịch ATU Lee Kyu-seok và Chủ tịch VTF Trương Ngọc Để. Hạn gửi tư liệu Kỷ yếu 34 tỉnh/thành (CV 128/VTF-VP): 10/09/2026; Hạn nộp hồ sơ khen thưởng Hệ A & Hệ B (TB 038/TB-VTF & Tiêu chí 036/VTF do PCT kiêm Tổng Thư ký - Đại võ sư Nguyễn Thanh Huy (8 Đẳng Kukkiwon) ký): 30/10/2026. Liên hệ: Bà Nguyễn Thị Anh Thư (0909 576 776) - Email: tkdvn1996@gmail.com.`
+      `[Văn bản Pháp lý & Sự kiện Gala 30 Năm]: Đại lễ Gala "Đêm Ngọn Lửa Huyền Thoại" diễn ra lúc 18:00–21:30 ngày 19/12/2026 tại TP.HCM (NTĐ Quân khu 7 / KS Tân Sơn Nhất) gồm 5 chương (${GALA_PROGRAM_CHAPTERS.map((c) => c.title).join(', ')}). Kỷ yếu 120 trang (${YEARBOOK_STRUCTURE.length} phần) kèm 50 Bản Vàng giới hạn có chữ ký Chủ tịch WT Chungwon Choue, Chủ tịch Danh dự ATU Lee Kyu-seok và Chủ tịch VTF Trương Ngọc Để. Hạn gửi tư liệu Kỷ yếu 34 tỉnh/thành (CV 128/VTF-VP): 10/09/2026; Hạn nộp hồ sơ khen thưởng Hệ A & Hệ B (TB 038/TB-VTF & Tiêu chí 036/VTF do PCT kiêm Tổng Thư ký - Đại võ sư Nguyễn Thanh Huy (8 Đẳng Kukkiwon) ký): 30/10/2026. Liên hệ: Bà Nguyễn Thị Anh Thư (0909 576 776) - Email: tkdvn1996@gmail.com.`
     );
     addImage({
       src: '/images/poster-30nam-giac-mo-olympic.jpg',

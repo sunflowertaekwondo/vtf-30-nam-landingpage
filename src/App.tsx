@@ -51,6 +51,7 @@ import {
   VtfListGroupId,
 } from './data/vtf8ListsData';
 import { VTF_PROFILES, VtfProfile } from './data/vtfProfiles';
+import { LEE_SPEECH_VI, LEE_SPEECH_EN } from './data/leeSpeech';
 
 // Số người của từng danh sách lấy thẳng từ dữ liệu, không gõ tay.
 const dsCount = (id: VtfListGroupId): number => VTF_8_LISTS_SUMMARY.find((r) => r.groupId === id)?.count ?? 0;
@@ -145,7 +146,7 @@ export function App() {
   >('all');
   const [selectedHofMember, setSelectedHofMember] = useState<HallOfFameMember | null>(null);
   const [openProfile, setOpenProfile] = useState<VtfProfile | null>(null);
-  const [activeSpeechDoc, setActiveSpeechDoc] = useState<'cuc_tdtt' | 'chu_tich_vtf' | null>(null);
+  const [activeSpeechDoc, setActiveSpeechDoc] = useState<'cuc_tdtt' | 'chu_tich_vtf' | 'gs_lee' | null>(null);
 
   // Directory 8 Lists filter & search
   const [dirGroup, setDirGroup] = useState<'top4' | 'all8' | VtfListGroupId>('top4');
@@ -797,7 +798,7 @@ export function App() {
           <div className="container">
             <div className="section-header-center">
               <span className="section-eyebrow">THÔNG ĐIỆP LỊCH SỬ & GHI NHẬN CẤP NHÀ NƯỚC</span>
-              <h2 className="section-h2">Lời Chúc Mừng Của Cục Thể Dục Thể Thao & Tâm Huyết Chủ Tịch VTF</h2>
+              <h2 className="section-h2">Lời Chúc Mừng Của Cục TDTT, Chủ Tịch Danh Dự ATU & Tâm Huyết Chủ Tịch VTF</h2>
               <p className="section-subtitle">
                 Sự ghi nhận trang trọng từ cơ quan quản lý Nhà nước và lời tri ân gửi tới các thế hệ tiền bối, võ sư,
                 HLV, trọng tài và hàng triệu môn sinh trên khắp mọi miền Tổ quốc.
@@ -934,6 +935,45 @@ export function App() {
                     <Download size={15} />
                     <span>Tải File (.DOCX)</span>
                   </a>
+                </div>
+              </article>
+
+              {/* Card 3: ATU Honorary President Prof. Lee Kyu Seok */}
+              <article className="honor-letter-card atu-card">
+                <div className="letter-seal-header">
+                  <img
+                    src="/images/gs-lee-kyu-seok.jpg"
+                    alt="Giáo sư Lee Kyu Seok, Chủ tịch Danh dự ATU"
+                    className="president-avatar-thumb atu-avatar-thumb"
+                    width={64}
+                    height={64}
+                  />
+                  <div className="letter-head-text">
+                    <span className="letter-org">LIÊN ĐOÀN TAEKWONDO CHÂU Á (ASIAN TAEKWONDO UNION – ATU)</span>
+                    <h3 className="letter-author">Giáo sư Lee Kyu Seok – Chủ tịch Danh dự ATU</h3>
+                    <span className="letter-meta">Lời chúc mừng Kỷ niệm 30 năm thành lập VTF (19/12/2026)</span>
+                  </div>
+                  <img
+                    src="/images/logos/logo-atu.jpg"
+                    alt="Logo Asian Taekwondo Union"
+                    className="letter-corner-logo"
+                    width={72}
+                    height={42}
+                  />
+                </div>
+
+                <blockquote className="letter-quote-body">
+                  “{LEE_SPEECH_VI[1]} {LEE_SPEECH_VI[2]}
+                  <br />
+                  <br />
+                  {LEE_SPEECH_VI[11]}”
+                </blockquote>
+
+                <div className="letter-card-actions">
+                  <button type="button" className="btn-read-full-speech" onClick={() => setActiveSpeechDoc('gs_lee')}>
+                    <FileText size={16} />
+                    <span>Xem Toàn Văn Lời Chúc Mừng (Việt – Anh)</span>
+                  </button>
                 </div>
               </article>
             </div>
@@ -1656,7 +1696,7 @@ export function App() {
                   <p>
                     Bên cạnh 1.000 cuốn bản tiêu chuẩn và E-book 4.0 tích hợp mã QR Video ở từng trang, VTF ấn hành đúng{' '}
                     <strong>50 cuốn Phiên bản Vàng (Gold-foiled Limited Edition)</strong> có chữ ký tươi của Chủ tịch
-                    World Taekwondo <strong>Chungwon Choue</strong>, Chủ tịch ATU <strong>Lee Kyu-seok</strong> và Chủ
+                    World Taekwondo <strong>Chungwon Choue</strong>, Chủ tịch Danh dự ATU <strong>Lee Kyu-seok</strong> và Chủ
                     tịch VTF <strong>Trương Ngọc Để</strong>. 10 cuốn đặc biệt sẽ được đấu giá trực tiếp tại Đêm Gala
                     19/12/2026 để tài trợ VĐV trẻ hướng tới Olympic 2028–2032.
                   </p>
@@ -2660,6 +2700,14 @@ export function App() {
                 <Flame size={15} />
                 <span>Diễn Văn & Báo Cáo Chủ Tịch VTF Trương Ngọc Để</span>
               </button>
+              <button
+                type="button"
+                className={`speech-tab-btn ${activeSpeechDoc === 'gs_lee' ? 'active' : ''}`}
+                onClick={() => setActiveSpeechDoc('gs_lee')}
+              >
+                <Sparkles size={15} />
+                <span>Lời Chúc Mừng GS. Lee Kyu Seok (ATU)</span>
+              </button>
             </div>
 
             {activeSpeechDoc === 'cuc_tdtt' ? (
@@ -2757,6 +2805,69 @@ export function App() {
                     className="btn-secondary-outline"
                     onClick={() => setActiveSpeechDoc(null)}
                   >
+                    <span>Đóng Cửa Sổ</span>
+                  </button>
+                </div>
+              </div>
+            ) : activeSpeechDoc === 'gs_lee' ? (
+              <div className="speech-paper-sheet">
+                <div className="speech-title-block">
+                  <img
+                    src="/images/logos/logo-atu.jpg"
+                    alt="Logo Asian Taekwondo Union"
+                    className="speech-center-logo"
+                    width={96}
+                    height={51}
+                  />
+                  <img
+                    src="/images/gs-lee-kyu-seok.jpg"
+                    alt="Giáo sư Lee Kyu Seok, Chủ tịch Danh dự ATU"
+                    className="speech-portrait"
+                    width={140}
+                    height={180}
+                  />
+                  <h3 id="speech-modal-title">LỜI CHÚC MỪNG CỦA CHỦ TỊCH DANH DỰ ATU</h3>
+                  <p className="speech-sub-heading">
+                    Nhân dịp kỷ niệm 30 năm thành lập Liên đoàn Taekwondo Việt Nam
+                    <br />
+                    <strong>(22/12/1996 – 22/12/2026)</strong>
+                  </p>
+                </div>
+
+                <div className="speech-verbatim-content">
+                  {LEE_SPEECH_VI.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
+
+                <div className="speech-signature-block">
+                  <div className="sig-col">
+                    <span className="sig-subrole">Ngày 19 tháng 12 năm 2026</span>
+                    <span className="sig-role">CHỦ TỊCH DANH DỰ</span>
+                    <span className="sig-subrole">Liên đoàn Taekwondo châu Á (ATU)</span>
+                    <strong className="sig-name">GS. Lee Kyu Seok</strong>
+                  </div>
+                </div>
+
+                <div className="speech-original" lang="en">
+                  <h4>Congratulatory Address – ATU Honorary President</h4>
+                  <div className="speech-verbatim-content">
+                    {LEE_SPEECH_EN.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                  </div>
+                  <div className="speech-signature-block">
+                    <div className="sig-col">
+                      <span className="sig-subrole">December 19, 2026</span>
+                      <span className="sig-role">Honorary President</span>
+                      <span className="sig-subrole">Asian Taekwondo Union</span>
+                      <strong className="sig-name">Prof. Kyu Seok LEE</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="speech-modal-footer">
+                  <button type="button" className="btn-secondary-outline" onClick={() => setActiveSpeechDoc(null)}>
                     <span>Đóng Cửa Sổ</span>
                   </button>
                 </div>

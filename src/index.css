@@ -1160,6 +1160,38 @@ textarea {
   border-top: 5px solid var(--brand-primary);
 }
 
+/* Thẻ lời chúc mừng của Chủ tịch Danh dự ATU: trải hết hàng thứ hai */
+.honor-letter-card.atu-card {
+  grid-column: 1 / -1;
+  border-top: 5px solid var(--brand-cta);
+}
+
+.atu-avatar-thumb {
+  object-position: top;
+}
+
+.speech-portrait {
+  display: block;
+  width: 140px;
+  height: 180px;
+  object-fit: cover;
+  margin: 0 auto 12px;
+  border-radius: 10px;
+  border: 1px solid #E5DEC9;
+}
+
+.speech-original {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1.5px solid #E5DEC9;
+}
+
+.speech-original h4 {
+  margin-bottom: 14px;
+  text-align: center;
+  color: #B91C1C;
+}
+
 .letter-seal-header {
   display: flex;
   align-items: center;

@@ -392,7 +392,7 @@ export const HALL_OF_FAME_2026: HallOfFameMember[] = [
     region: 'World Taekwondo · ATU · Hàn Quốc',
     danRank: 'Đai Chủ tịch VTF – President Edition',
     achievements: [
-      'TS. Chungwon Choue (Chủ tịch World Taekwondo) & GS. Lee Kyu-seok (Chủ tịch ATU): Hỗ trợ Việt Nam đăng cai các giải G1, Châu Á, Thế giới',
+      'TS. Chungwon Choue (Chủ tịch World Taekwondo) & GS. Lee Kyu-seok (Chủ tịch Danh dự ATU): Hỗ trợ Việt Nam đăng cai các giải G1, Châu Á, Thế giới',
       'Tập đoàn CJ (Hàn Quốc): Đối tác chiến lược Kim cương từ 2012, tài trợ ĐTQG, chuyên gia Hàn Quốc và hệ thống Giải Trẻ CJ toàn quốc',
       'Viện Hàn lâm Kukkiwon: Ký MOU chuẩn hóa đẳng cấp, đào tạo HLV & Trọng tài quốc tế tại Việt Nam',
     ],
@@ -1210,7 +1210,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     category: 'Quỹ Ngọn Lửa Olympic',
     question: 'Làm thế nào để các doanh nghiệp, mạnh thường quân đặt mua hoặc đấu giá Kỷ yếu Bản Vàng giới hạn 50 cuốn?',
     answer:
-      'VTF phát hành giới hạn 50 cuốn Đặc san Kỷ yếu 30 năm phiên bản Bìa Vàng ép kim, đánh số thứ tự từ 01 đến 50, có chữ ký trực tiếp của Chủ tịch WT Chungwon Choue, Chủ tịch ATU Lee Kyu-seok và Chủ tịch VTF Trương Ngọc Để. 10 bản đặc biệt sẽ được đấu giá tại Đêm Gala 19/12/2026 nhằm gây "Quỹ Ngọn lửa Olympic" tài trợ trực tiếp cho các VĐV trẻ tài năng tập huấn hướng tới Olympic Los Angeles 2028 và Brisbane 2032.',
+      'VTF phát hành giới hạn 50 cuốn Đặc san Kỷ yếu 30 năm phiên bản Bìa Vàng ép kim, đánh số thứ tự từ 01 đến 50, có chữ ký trực tiếp của Chủ tịch WT Chungwon Choue, Chủ tịch Danh dự ATU Lee Kyu-seok và Chủ tịch VTF Trương Ngọc Để. 10 bản đặc biệt sẽ được đấu giá tại Đêm Gala 19/12/2026 nhằm gây "Quỹ Ngọn lửa Olympic" tài trợ trực tiếp cho các VĐV trẻ tài năng tập huấn hướng tới Olympic Los Angeles 2028 và Brisbane 2032.',
   },
 ];
 
